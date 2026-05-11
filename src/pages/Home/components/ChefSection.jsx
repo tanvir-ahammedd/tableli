@@ -29,7 +29,7 @@ export default function ChefSection() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-semibold px-2 py-1 rounded-md flex items-center gap-1">
-                ⭐ {chef.rating}
+                ⭐ {chef.rating} ({chef.reviews})
               </div>
             </Link>
             <CardContent className="pt-6">

@@ -1,0 +1,121 @@
+import React from 'react';
+import FiltersSidebar from './components/FiltersSidebar';
+import { Link } from 'react-router-dom';
+import { Card, CardContent } from '../../components/ui/Card';
+import { Button } from '../../components/ui/Button';
+import { chefsData } from '../../constants/mockData';
+
+export default function BrowseChefs() {
+  return (
+    <div className="pt-32 pb-24 max-w-7xl mx-auto px-6 min-h-screen">
+      
+      {/* Page Header */}
+      <div className="mb-16">
+        <h1 className="text-5xl md:text-6xl font-serif mb-4 text-primary-900 leading-tight">The Culinary Collection</h1>
+        <p className="text-gray-500 max-w-2xl text-lg">
+          Exquisite private dining experiences curated by world-renowned chefs, brought directly to your table.
+        </p>
+      </div>
+
+      <div className="flex flex-col lg:flex-row gap-12">
+        {/* Sidebar */}
+        <FiltersSidebar />
+
+        {/* Main Content Area */}
+        <div className="flex-1">
+          {/* Top Bar */}
+          <div className="flex flex-col sm:flex-row justify-between items-center mb-8 border-b border-gray-200 pb-4">
+            <span className="text-sm font-semibold text-primary-900">
+              <span className="font-bold">124</span> Chefs available in New York
+            </span>
+            <div className="flex items-center gap-2 mt-4 sm:mt-0">
+              <span className="text-sm text-gray-500">Sort By:</span>
+              <select className="bg-transparent border-none outline-none text-primary-900 text-sm font-semibold cursor-pointer">
+                <option>HIGHEST RATED</option>
+                <option>PRICE: LOW TO HIGH</option>
+                <option>PRICE: HIGH TO LOW</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {chefsData.map((chef) => (
+              <Card key={chef.id} className="group border-transparent shadow-none transition-all duration-300">
+                <Link to={`/chef/${chef.id}`} className="block relative h-72 overflow-hidden rounded-t-2xl">
+                  <img 
+                    src={chef.image} 
+                    alt={chef.name} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  {/* Top Left Badges */}
+                  <div className="absolute top-4 left-4 flex flex-col gap-2">
+                    {chef.badges.map(badge => (
+                      <span key={badge} className="bg-white/95 backdrop-blur-sm text-primary-900 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                        {badge}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+                <CardContent className="pt-6 px-4 bg-[#FAFAFA]">
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="text-2xl font-serif font-medium">{chef.name}</h3>
+                    <div className="flex items-center gap-1 text-sm font-semibold">
+                      <span className="text-accent">★</span> {chef.rating} <span className="text-gray-400 font-normal">({chef.reviews})</span>
+                    </div>
+                  </div>
+                  
+                  <p className="text-gray-500 text-sm mb-4">{chef.specialty}</p>
+                  
+                  {/* Tag Pills */}
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {chef.tags.map(tag => (
+                      <span key={tag} className="bg-gray-100 text-gray-600 text-xs font-medium px-3 py-1 rounded-full">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Bottom Actions */}
+                  <div className="flex items-center justify-between pt-6 border-t border-gray-200">
+                    <div>
+                      <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Starting From</div>
+                      <div className="text-lg font-bold text-primary-900">
+                        ${chef.price} <span className="text-sm font-normal text-gray-500">/ person</span>
+                      </div>
+                    </div>
+                    <div className="flex gap-4 items-center">
+                      <Link to={`/chef/${chef.id}`} className="text-xs font-bold text-gray-500 hover:text-primary-900 uppercase tracking-widest transition-colors">
+                        View Profile
+                      </Link>
+                      <Link to={`/book/${chef.id}`}>
+                        <Button variant="primary" className="rounded-none px-6 py-3 font-semibold text-sm">
+                          Book Now
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Pagination */}
+          <div className="flex justify-center items-center gap-4 mt-16 pt-8 border-t border-gray-200">
+            <button className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 text-gray-500 hover:border-primary-900 hover:text-primary-900 transition-colors">
+              &lt;
+            </button>
+            <div className="flex items-center gap-6 text-sm font-medium">
+              <span className="border-b-2 border-primary-900 pb-1 text-primary-900 cursor-pointer">01</span>
+              <span className="text-gray-500 hover:text-primary-900 cursor-pointer pb-1">02</span>
+              <span className="text-gray-500 hover:text-primary-900 cursor-pointer pb-1">03</span>
+            </div>
+            <button className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 text-gray-500 hover:border-primary-900 hover:text-primary-900 transition-colors">
+              &gt;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

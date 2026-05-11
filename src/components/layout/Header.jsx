@@ -1,8 +1,10 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../ui/Button';
 
 export default function Header() {
+  const location = useLocation();
+
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Browse Chefs', path: '/browse-chefs' },
@@ -22,15 +24,22 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className="text-sm font-medium text-gray-700 hover:text-primary-900 transition-colors cursor-pointer"
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.path;
+            return (
+              <Link
+                key={link.name}
+                to={link.path}
+                className={`text-sm font-medium transition-colors cursor-pointer pb-1 ${
+                  isActive 
+                    ? 'text-primary-900 border-b border-primary-900' 
+                    : 'text-gray-700 hover:text-primary-900'
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Auth Buttons */}
