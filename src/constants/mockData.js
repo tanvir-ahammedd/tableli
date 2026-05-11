@@ -2,6 +2,7 @@ export const chefsData = [
   {
     id: 1,
     name: "Chef Julian Vasseur",
+    location: "New York City, NY",
     specialty: "Modern French Gastronomy • 15 Years Experience",
     description: "15 years crafting exquisite French and Mediterranean experiences.",
     image: "/b_1.png",
@@ -14,6 +15,7 @@ export const chefsData = [
   {
     id: 2,
     name: "Chef Hanae Tanaka",
+    location: "New York City, NY",
     specialty: "Omakase & Kaiseki • 12 Years Experience",
     description: "Masterful fusion of traditional Japanese flavors with modern dining styles.",
     image: "/b_2.png",
@@ -26,6 +28,7 @@ export const chefsData = [
   {
     id: 3,
     name: "Chef Marco Rossi",
+    location: "Los Angeles, CA",
     specialty: "Regional Italian Heritage • 20 Years Experience",
     description: "Bringing the heart of Rome to your table with handmade pasta & local sourcing.",
     image: "/b_3.png",
@@ -38,6 +41,7 @@ export const chefsData = [
   {
     id: 4,
     name: "Chef Elena Rodriguez",
+    location: "Miami, FL",
     specialty: "Modern Spanish Avant-Garde • 8 Years Experience",
     description: "Vibrant coastal dishes perfect for social gatherings and celebrations.",
     image: "/b_4.png",

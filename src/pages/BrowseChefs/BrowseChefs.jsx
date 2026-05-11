@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import FiltersSidebar from './components/FiltersSidebar';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '../../components/ui/Card';
@@ -6,6 +6,44 @@ import { Button } from '../../components/ui/Button';
 import { chefsData } from '../../constants/mockData';
 
 export default function BrowseChefs() {
+  const [filters, setFilters] = useState({
+    location: 'New York City, NY',
+    cuisines: [],
+    maxPrice: 1000,
+    experiences: []
+  });
+
+  const filteredChefs = chefsData.filter(chef => {
+    // Location Filter
+    if (filters.location && filters.location.trim() !== '') {
+      const match = chef.location?.toLowerCase().includes(filters.location.toLowerCase());
+      if (!match) return false;
+    }
+
+    // Price Filter
+    if (parseInt(chef.price) > filters.maxPrice) return false;
+
+    // Cuisine Filter (simple keyword match against specialty for mock data)
+    if (filters.cuisines.length > 0) {
+      const hasCuisine = filters.cuisines.some(c => chef.specialty.toLowerCase().includes(c.toLowerCase()));
+      if (!hasCuisine) return false;
+    }
+
+    // Experience Filter (simple keyword match for mock data)
+    if (filters.experiences.length > 0) {
+      const hasExp = filters.experiences.some(exp => {
+        if (exp === 'Michelin Star') return chef.badges.includes('Michelin Star');
+        if (exp === '15+ Years') return chef.specialty.includes('15') || chef.specialty.includes('20');
+        if (exp === '10+ Years') return chef.specialty.includes('10') || chef.specialty.includes('12') || chef.specialty.includes('15') || chef.specialty.includes('20');
+        if (exp === '5-10 Years') return chef.specialty.includes('8') || chef.specialty.includes('5');
+        return false;
+      });
+      if (!hasExp) return false;
+    }
+
+    return true;
+  });
+
   return (
     <div className="pt-32 pb-24 max-w-7xl mx-auto px-6 min-h-screen">
       
@@ -19,14 +57,14 @@ export default function BrowseChefs() {
 
       <div className="flex flex-col lg:flex-row gap-12">
         {/* Sidebar */}
-        <FiltersSidebar />
+        <FiltersSidebar filters={filters} setFilters={setFilters} />
 
         {/* Main Content Area */}
         <div className="flex-1">
           {/* Top Bar */}
           <div className="flex flex-col sm:flex-row justify-between items-center mb-8 border-b border-gray-200 pb-4">
             <span className="text-sm font-semibold text-primary-900">
-              <span className="font-bold">124</span> Chefs available in New York
+              <span className="font-bold">{filteredChefs.length}</span> Chefs available in {filters.location || "selected area"}
             </span>
             <div className="flex items-center gap-2 mt-4 sm:mt-0">
               <span className="text-sm text-gray-500">Sort By:</span>
@@ -40,7 +78,12 @@ export default function BrowseChefs() {
 
           {/* Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {chefsData.map((chef) => (
+            {filteredChefs.length === 0 ? (
+              <div className="col-span-1 md:col-span-2 text-center py-20 text-gray-500">
+                No chefs found matching your criteria. Try adjusting your filters.
+              </div>
+            ) : (
+              filteredChefs.map((chef) => (
               <Card key={chef.id} className="group border-transparent shadow-none transition-all duration-300">
                 <Link to={`/chef/${chef.id}`} className="block relative h-72 overflow-hidden rounded-t-2xl">
                   <img 
@@ -97,7 +140,8 @@ export default function BrowseChefs() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+            ))
+            )}
           </div>
 
           {/* Pagination */}

@@ -1,13 +1,44 @@
-import React, { useState } from 'react';
+import React from 'react';
 
-export default function FiltersSidebar() {
-  const [activeExperiences, setActiveExperiences] = useState(['10+ Years']);
-
+export default function FiltersSidebar({ filters, setFilters }) {
+  
   const toggleExperience = (exp) => {
-    if (activeExperiences.includes(exp)) {
-      setActiveExperiences(activeExperiences.filter(e => e !== exp));
+    if (filters.experiences.includes(exp)) {
+      setFilters({ ...filters, experiences: filters.experiences.filter(e => e !== exp) });
     } else {
-      setActiveExperiences([...activeExperiences, exp]);
+      setFilters({ ...filters, experiences: [...filters.experiences, exp] });
+    }
+  };
+
+  const toggleCuisine = (cuisine) => {
+    if (filters.cuisines.includes(cuisine)) {
+      setFilters({ ...filters, cuisines: filters.cuisines.filter(c => c !== cuisine) });
+    } else {
+      setFilters({ ...filters, cuisines: [...filters.cuisines, cuisine] });
+    }
+  };
+
+  const LOCATIONS = [
+    "New York City, NY",
+    "Los Angeles, CA",
+    "Miami, FL",
+    "London, UK",
+    "Paris, France",
+    "Dubai, UAE"
+  ];
+
+  const handleLocationKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault(); // Prevent form submission if any
+      const currentVal = filters.location.toLowerCase();
+      const matches = LOCATIONS.filter(loc => loc.toLowerCase().includes(currentVal));
+      
+      if (matches.length === 1) {
+        setFilters({ ...filters, location: matches[0] });
+      }
+      
+      // Blur the input to hide the native datalist dropdown
+      e.target.blur();
     }
   };
 
@@ -20,16 +51,15 @@ export default function FiltersSidebar() {
           type="text" 
           list="location-options"
           placeholder="Enter location..."
-          defaultValue="New York City, NY"
+          value={filters.location}
+          onChange={(e) => setFilters({ ...filters, location: e.target.value })}
+          onKeyDown={handleLocationKeyDown}
           className="w-full bg-transparent border-b border-gray-300 outline-none text-primary-900 focus:border-primary-900 py-2 text-sm" 
         />
         <datalist id="location-options">
-          <option value="New York City, NY" />
-          <option value="Los Angeles, CA" />
-          <option value="Miami, FL" />
-          <option value="London, UK" />
-          <option value="Paris, France" />
-          <option value="Dubai, UAE" />
+          {LOCATIONS.map(loc => (
+            <option key={loc} value={loc} />
+          ))}
         </datalist>
       </div>
 
@@ -37,11 +67,12 @@ export default function FiltersSidebar() {
       <div>
         <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Cuisine</h4>
         <div className="flex flex-col gap-3">
-          {['French Contemporary', 'Modern Japanese', 'Italian Heritage', 'Molecular Gastronomy'].map((cuisine, idx) => (
+          {['French', 'Japanese', 'Italian', 'Spanish'].map((cuisine) => (
             <label key={cuisine} className="flex items-center gap-3 cursor-pointer group">
               <input 
                 type="checkbox" 
-                defaultChecked={idx === 0}
+                checked={filters.cuisines.includes(cuisine)}
+                onChange={() => toggleCuisine(cuisine)}
                 className="w-4 h-4 rounded-sm border-gray-300 text-primary-900 focus:ring-primary-900 cursor-pointer" 
               />
               <span className="text-sm text-primary-900">{cuisine}</span>
@@ -57,12 +88,13 @@ export default function FiltersSidebar() {
           type="range" 
           min="100" 
           max="1000" 
-          defaultValue="450" 
+          value={filters.maxPrice}
+          onChange={(e) => setFilters({ ...filters, maxPrice: parseInt(e.target.value) })}
           className="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-900 mb-2" 
         />
         <div className="flex justify-between text-xs text-gray-500">
           <span>$100</span>
-          <span className="text-primary-900 font-medium">$450+ per guest</span>
+          <span className="text-primary-900 font-medium">Up to ${filters.maxPrice} per guest</span>
           <span>$1000</span>
         </div>
       </div>
@@ -81,7 +113,7 @@ export default function FiltersSidebar() {
         <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Experience</h4>
         <div className="flex flex-wrap gap-2">
           {['5-10 Years', '10+ Years', '15+ Years', 'Michelin Star'].map((exp) => {
-            const isActive = activeExperiences.includes(exp);
+            const isActive = filters.experiences.includes(exp);
             return (
               <button 
                 key={exp} 
