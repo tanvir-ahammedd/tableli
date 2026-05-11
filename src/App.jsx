@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home/Home';
+import AllChefs from './pages/AllChefs/AllChefs';
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/all-chefs" element={<AllChefs />} />
           </Routes>
         </main>
         <Footer />

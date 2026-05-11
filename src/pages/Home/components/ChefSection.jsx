@@ -2,35 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
-
-const chefs = [
-  {
-    id: 1,
-    name: "Chef Julian Vance",
-    specialty: "Fine Dining • Michelin Star",
-    description: "15 years crafting exquisite French and Mediterranean experiences.",
-    image: "/h_2.png",
-    rating: "4.9 (120)",
-  },
-  {
-    id: 2,
-    name: "Chef Sofia Rossi",
-    specialty: "Authentic Italian",
-    description: "Bringing the heart of Rome to your table with handmade pasta & local sourcing.",
-    image: "/h_3.png",
-    rating: "4.8 (95)",
-  },
-  {
-    id: 3,
-    name: "Chef Kenji Sato",
-    specialty: "Contemporary Asian",
-    description: "Masterful fusion of traditional Japanese flavors with modern dining styles.",
-    image: "/h_4.png",
-    rating: "5.0 (84)",
-  }
-];
+import { chefsData } from '../../../constants/mockData';
 
 export default function ChefSection() {
+  const displayChefs = chefsData.slice(0, 3);
+
   return (
     <section id="chefs" className="py-24 max-w-7xl mx-auto px-6">
       <div className="flex justify-between items-end mb-12">
@@ -38,13 +14,13 @@ export default function ChefSection() {
           <h2 className="text-4xl font-serif mb-4 text-primary-900">Elite Culinary Masters</h2>
           <p className="text-gray-500">Discover top-tier chefs ready to create magic in your kitchen.</p>
         </div>
-        <Link to="/browse-chefs" className="hidden sm:inline-block">
+        <Link to="/all-chefs" className="hidden sm:inline-block">
           <Button variant="outline" className="rounded-full w-full">View all Chefs</Button>
         </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {chefs.map((chef) => (
+        {displayChefs.map((chef) => (
           <Card key={chef.id} className="group cursor-pointer border-transparent shadow-none hover:shadow-xl transition-all duration-300">
             <Link to={`/chef/${chef.id}`} className="block relative h-80 overflow-hidden rounded-t-2xl">
               <img 
@@ -67,7 +43,7 @@ export default function ChefSection() {
         ))}
       </div>
       <div className="mt-8 text-center sm:hidden">
-        <Link to="/browse-chefs" className="block w-full">
+        <Link to="/all-chefs" className="block w-full">
           <Button variant="outline" className="rounded-full w-full">View all Chefs</Button>
         </Link>
       </div>

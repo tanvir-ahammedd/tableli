@@ -17,8 +17,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          {/* Using a simple text logo with Playfair Display to mimic the design */}
-          <span className="font-serif text-2xl font-semibold tracking-wider text-primary-900">TABLELI</span>
+          <img src="/logo.png" alt="Tableli Logo" className="h-10 w-auto" />
         </Link>
 
         {/* Desktop Nav */}
