@@ -8,24 +8,6 @@ export default function Footer() {
   return (
     <footer id="contact" className="bg-[#0A0A0A] text-white pt-20 pb-8">
       <div className="max-w-7xl mx-auto px-6">
-        
-        {/* Newsletter Section */}
-        <div className="text-center mb-20 border-b border-white/10 pb-20">
-          <h2 className="text-3xl font-serif mb-4">Join Tableli</h2>
-          <p className="text-gray-400 mb-8 max-w-md mx-auto">
-            Subscribe to our newsletter and discover new culinary experiences tailored to your taste.
-          </p>
-          <div className="flex items-center justify-center gap-4 max-w-md mx-auto">
-            <Input 
-              type="email" 
-              placeholder="Email address" 
-              className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-accent focus:ring-accent rounded-sm h-12"
-            />
-            <Button variant="secondary" className="h-12 px-8 rounded-sm font-semibold">
-              Subscribe
-            </Button>
-          </div>
-        </div>
 
         {/* Footer Links */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">

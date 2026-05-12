@@ -5,10 +5,15 @@ import Home from './pages/Home/Home';
 import AllChefs from './pages/AllChefs/AllChefs';
 import BrowseChefs from './pages/BrowseChefs/BrowseChefs';
 import HowItWorks from './pages/HowItWorks/HowItWorks';
+import About from './pages/About/About';
+import Blog from './pages/Blog/Blog';
+import Contact from './pages/Contact/Contact';
+import ScrollToTop from './components/layout/ScrollToTop';
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="min-h-screen flex flex-col font-sans text-gray-900 bg-[#FAFAFA]">
         <Header />
         <main className="flex-grow">
@@ -17,6 +22,9 @@ function App() {
             <Route path="/all-chefs" element={<AllChefs />} />
             <Route path="/browse-chefs" element={<BrowseChefs />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/contact" element={<Contact />} />
           </Routes>
         </main>
         <Footer />
