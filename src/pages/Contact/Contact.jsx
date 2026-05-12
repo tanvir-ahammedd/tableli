@@ -1,11 +1,45 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 
 export default function Contact() {
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulating a form submission
+    // In a real scenario, you would use a service like Web3Forms or Formspree
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+    
+    try {
+      // Example of how to send to a service:
+      // await fetch("https://api.web3forms.com/submit", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify({
+      //     access_key: "YOUR_ACCESS_KEY_HERE",
+      //     ...data
+      //   })
+      // });
+      
+      console.log("Form submitted:", data);
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+      }, 1500);
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="w-full flex flex-col items-center bg-[#FAFAFA]">
@@ -24,57 +58,90 @@ export default function Contact() {
       </section>
 
       {/* 2. Inquiry Form & Direct Assistance */}
-      <section className="w-full max-w-7xl mx-auto px-6 pb-20 md:pb-32">
+      <section id="inquiry-form" className="w-full max-w-7xl mx-auto px-6 pb-20 md:pb-32">
         <div className="grid lg:grid-cols-12 gap-8 md:gap-12 items-start">
           
           {/* Inquiry Form (Left) */}
           <div className="col-span-1 lg:col-span-8 bg-white rounded-3xl p-8 md:p-12 lg:p-16 shadow-sm border border-gray-100">
             <h2 className="text-3xl font-serif font-medium text-gray-900 mb-12">Inquiry Form</h2>
             
-            <form className="flex flex-col gap-10">
-              <div className="grid md:grid-cols-2 gap-10">
+            {isSubmitted ? (
+              <div className="flex flex-col items-center py-12 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-6">
+                  <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-serif font-medium text-gray-900 mb-4">Message Received</h3>
+                <p className="text-gray-600 max-w-md mx-auto">
+                  Thank you for reaching out. Our concierge team will review your request and contact you within 24 hours.
+                </p>
+                <button 
+                  onClick={() => setIsSubmitted(false)}
+                  className="mt-8 text-xs font-bold tracking-widest uppercase text-[#D4AF37] hover:text-black transition-colors"
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-10">
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[10px] uppercase font-bold tracking-[0.15em] text-gray-900">Full Name</label>
+                    <input 
+                      name="name"
+                      type="text" 
+                      required
+                      placeholder="Julian Vane" 
+                      className="w-full border-b border-gray-200 py-3 text-sm focus:outline-none focus:border-gray-900 text-gray-900 placeholder-gray-300 transition-colors bg-transparent"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[10px] uppercase font-bold tracking-[0.15em] text-gray-900">Email Address</label>
+                    <input 
+                      name="email"
+                      type="email" 
+                      required
+                      placeholder="concierge@epicurean.com" 
+                      className="w-full border-b border-gray-200 py-3 text-sm focus:outline-none focus:border-gray-900 text-gray-900 placeholder-gray-300 transition-colors bg-transparent"
+                    />
+                  </div>
+                </div>
+                
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase font-bold tracking-[0.15em] text-gray-900">Full Name</label>
+                  <label className="text-[10px] uppercase font-bold tracking-[0.15em] text-gray-900">Subject</label>
                   <input 
+                    name="subject"
                     type="text" 
-                    placeholder="Julian Vane" 
+                    required
+                    placeholder="Private Dining Experience" 
                     className="w-full border-b border-gray-200 py-3 text-sm focus:outline-none focus:border-gray-900 text-gray-900 placeholder-gray-300 transition-colors bg-transparent"
                   />
                 </div>
+
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase font-bold tracking-[0.15em] text-gray-900">Email Address</label>
-                  <input 
-                    type="email" 
-                    placeholder="concierge@epicurean.com" 
-                    className="w-full border-b border-gray-200 py-3 text-sm focus:outline-none focus:border-gray-900 text-gray-900 placeholder-gray-300 transition-colors bg-transparent"
+                  <label className="text-[10px] uppercase font-bold tracking-[0.15em] text-gray-900">Message</label>
+                  <textarea 
+                    name="message"
+                    required
+                    placeholder="How can we assist you with your next request?" 
+                    rows={4}
+                    className="w-full border-b border-gray-200 py-3 text-sm focus:outline-none focus:border-gray-900 text-gray-900 placeholder-gray-300 transition-colors bg-transparent resize-none"
                   />
                 </div>
-              </div>
-              
-              <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase font-bold tracking-[0.15em] text-gray-900">Subject</label>
-                <input 
-                  type="text" 
-                  placeholder="Private Dining Experience" 
-                  className="w-full border-b border-gray-200 py-3 text-sm focus:outline-none focus:border-gray-900 text-gray-900 placeholder-gray-300 transition-colors bg-transparent"
-                />
-              </div>
 
-              <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase font-bold tracking-[0.15em] text-gray-900">Message</label>
-                <textarea 
-                  placeholder="How can we assist you with your next request?" 
-                  rows={4}
-                  className="w-full border-b border-gray-200 py-3 text-sm focus:outline-none focus:border-gray-900 text-gray-900 placeholder-gray-300 transition-colors bg-transparent resize-none"
-                />
-              </div>
-
-              <div className="mt-4">
-                <Button variant="primary" className="bg-black hover:bg-gray-800 text-white rounded-full px-10 py-4 text-xs font-bold tracking-widest uppercase flex items-center gap-3">
-                  SEND INQUIRY <span className="text-lg leading-none">→</span>
-                </Button>
-              </div>
-            </form>
+                <div className="mt-4">
+                  <Button 
+                    type="submit"
+                    disabled={isSubmitting}
+                    variant="primary" 
+                    className="bg-black hover:bg-gray-800 text-white rounded-full px-10 py-4 text-xs font-bold tracking-widest uppercase flex items-center gap-3 disabled:opacity-50"
+                  >
+                    {isSubmitting ? "SENDING..." : "SEND INQUIRY"} <span className="text-lg leading-none">→</span>
+                  </Button>
+                </div>
+              </form>
+            )}
           </div>
 
           {/* Direct Assistance (Right) */}
@@ -91,9 +158,17 @@ export default function Contact() {
               <p className="text-sm text-gray-600 italic mb-4">
                 Available 24/7 for our priority members.
               </p>
-              <Link to="mailto:concierge@tableli.com" className="text-xs uppercase font-bold tracking-widest text-[#D4AF37] hover:text-gray-900 transition-colors">
-                EMAIL CONCIERGE
-              </Link>
+              <button 
+                onClick={() => document.getElementById('inquiry-form')?.scrollIntoView({ behavior: 'smooth' })}
+                className="group inline-flex items-center gap-2 text-[10px] uppercase font-black tracking-widest text-[#D4AF37] hover:text-gray-900 transition-all duration-300"
+              >
+                REQUEST ASSISTANCE
+                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </button>
             </div>
           </div>
 

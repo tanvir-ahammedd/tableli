@@ -7,6 +7,7 @@ import FeaturesSection from './components/FeaturesSection';
 import TestimonialSection from './components/TestimonialSection';
 import LocationsSection from './components/LocationsSection';
 import FAQSection from './components/FAQSection';
+import NewsletterSection from './components/NewsletterSection';
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <TestimonialSection />
       <LocationsSection />
       <FAQSection />
+      <NewsletterSection />
     </div>
   );
 }

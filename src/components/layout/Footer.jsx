@@ -46,9 +46,18 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-6 text-lg">Contact</h4>
             <ul className="space-y-4 text-sm text-gray-400">
-              <li className="flex items-center gap-3">
-                <Mail size={16} className="text-accent" />
-                <a href="mailto:hello@tableli.com" className="hover:text-accent transition-colors">elenatableli@gmail.com</a>
+              <li className="flex items-center pt-2">
+                <Link 
+                  to="/contact" 
+                  className="group inline-flex items-center gap-3 px-8 py-3.5 bg-transparent border border-accent/40 rounded-full text-[10px] font-black tracking-[0.2em] uppercase text-accent hover:bg-accent hover:text-black hover:border-accent transition-all duration-500 shadow-[0_0_0_0_rgba(229,195,122,0)] hover:shadow-[0_8px_25px_-5px_rgba(229,195,122,0.4)] transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  Contact Us
+                  <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </Link>
               </li>
               <li className="flex items-center gap-3">
                 <MapPin size={16} className="text-accent" />

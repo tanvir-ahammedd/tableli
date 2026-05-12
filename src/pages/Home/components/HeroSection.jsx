@@ -10,7 +10,7 @@ export default function HeroSection() {
         <img 
           src="/h_1.png" 
           alt="Private Chef working" 
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/40" />
       </div>
