@@ -43,7 +43,7 @@ export default function FiltersSidebar({ filters, setFilters }) {
   };
 
   return (
-    <aside className="w-full lg:w-64 shrink-0 flex flex-col gap-8">
+    <aside className="w-full lg:w-72 shrink-0 flex flex-col gap-10 lg:border-r lg:border-gray-200 lg:pr-10 lg:pb-10">
       {/* Location */}
       <div>
         <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Location</h4>

@@ -55,7 +55,7 @@ export default function BrowseChefs() {
         </p>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-12">
+      <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
         {/* Sidebar */}
         <FiltersSidebar filters={filters} setFilters={setFilters} />
 

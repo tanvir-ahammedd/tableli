@@ -4,6 +4,7 @@ import Footer from './components/layout/Footer';
 import Home from './pages/Home/Home';
 import AllChefs from './pages/AllChefs/AllChefs';
 import BrowseChefs from './pages/BrowseChefs/BrowseChefs';
+import HowItWorks from './pages/HowItWorks/HowItWorks';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/all-chefs" element={<AllChefs />} />
             <Route path="/browse-chefs" element={<BrowseChefs />} />
+            <Route path="/how-it-works" element={<HowItWorks />} />
           </Routes>
         </main>
         <Footer />

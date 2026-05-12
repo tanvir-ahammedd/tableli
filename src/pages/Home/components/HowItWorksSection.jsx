@@ -23,7 +23,7 @@ export default function HowItWorksSection() {
   return (
     <section className="py-24 max-w-7xl mx-auto px-6">
       <div className="text-center mb-20">
-        <h2 className="text-4xl font-serif text-primary-900 mb-4">The Tableli</h2>
+        <h2 className="text-4xl font-serif text-primary-900 mb-4">Tableli</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">

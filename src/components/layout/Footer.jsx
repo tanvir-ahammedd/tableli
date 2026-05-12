@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
 
@@ -11,7 +11,7 @@ export default function Footer() {
         
         {/* Newsletter Section */}
         <div className="text-center mb-20 border-b border-white/10 pb-20">
-          <h2 className="text-3xl font-serif mb-4">Join the Tableli</h2>
+          <h2 className="text-3xl font-serif mb-4">Join Tableli</h2>
           <p className="text-gray-400 mb-8 max-w-md mx-auto">
             Subscribe to our newsletter and discover new culinary experiences tailored to your taste.
           </p>
@@ -66,11 +66,11 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-gray-400">
               <li className="flex items-center gap-3">
                 <Mail size={16} className="text-accent" />
-                <a href="mailto:hello@tableli.com" className="hover:text-accent transition-colors">hello@tableli.com</a>
+                <a href="mailto:hello@tableli.com" className="hover:text-accent transition-colors">elenatableli@gmail.com</a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone size={16} className="text-accent" />
-                <a href="tel:+1234567890" className="hover:text-accent transition-colors">+1 (234) 567-890</a>
+                <MapPin size={16} className="text-accent" />
+                <span>Miami, FL</span>
               </li>
             </ul>
           </div>

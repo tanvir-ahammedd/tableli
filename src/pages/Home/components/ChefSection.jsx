@@ -14,7 +14,7 @@ export default function ChefSection() {
           <h2 className="text-4xl font-serif mb-4 text-primary-900">Elite Culinary Masters</h2>
           <p className="text-gray-500">Discover top-tier chefs ready to create magic in your kitchen.</p>
         </div>
-        <Link to="/all-chefs" className="hidden sm:inline-block">
+        <Link to="/browse-chefs" className="hidden sm:inline-block">
           <Button variant="outline" className="rounded-full w-full">View all Chefs</Button>
         </Link>
       </div>
@@ -43,7 +43,7 @@ export default function ChefSection() {
         ))}
       </div>
       <div className="mt-8 text-center sm:hidden">
-        <Link to="/all-chefs" className="block w-full">
+        <Link to="/browse-chefs" className="block w-full">
           <Button variant="outline" className="rounded-full w-full">View all Chefs</Button>
         </Link>
       </div>
