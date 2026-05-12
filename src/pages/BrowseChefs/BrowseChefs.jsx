@@ -85,7 +85,7 @@ export default function BrowseChefs() {
             ) : (
               filteredChefs.map((chef) => (
               <Card key={chef.id} className="group border-transparent shadow-none transition-all duration-300">
-                <Link to={`/chef/${chef.id}`} className="block relative h-72 overflow-hidden rounded-t-2xl">
+                <Link to={`/chef-profile`} className="block relative h-72 overflow-hidden rounded-t-2xl">
                   <img 
                     src={chef.image} 
                     alt={chef.name} 
@@ -128,7 +128,7 @@ export default function BrowseChefs() {
                       </div>
                     </div>
                     <div className="flex gap-4 items-center">
-                      <Link to={`/chef/${chef.id}`} className="text-xs font-bold text-gray-500 hover:text-primary-900 uppercase tracking-widest transition-colors">
+                      <Link to={`/chef-profile`} className="text-xs font-bold text-gray-500 hover:text-primary-900 uppercase tracking-widest transition-colors">
                         View Profile
                       </Link>
                       <Link to={`/book/${chef.id}`}>
