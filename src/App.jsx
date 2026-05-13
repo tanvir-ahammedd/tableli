@@ -9,6 +9,9 @@ import About from './pages/About/About';
 import Blog from './pages/Blog/Blog';
 import Contact from './pages/Contact/Contact';
 import ChefProfile from './pages/ChefProfile/ChefProfile';
+import { Login } from './pages/Auth/Login';
+import { Register } from './pages/Auth/Register';
+import { ChefOnboarding } from './pages/ChefOnboarding/ChefOnboarding';
 import ScrollToTop from './components/layout/ScrollToTop';
 
 function App() {
@@ -27,6 +30,9 @@ function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/chef-profile" element={<ChefProfile />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/chef-onboarding" element={<ChefOnboarding />} />
           </Routes>
         </main>
         <Footer />

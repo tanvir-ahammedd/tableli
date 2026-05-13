@@ -60,7 +60,7 @@ export default function Header() {
             <Link to="/login" className="text-sm font-medium text-gray-700 hover:text-primary-900 transition-colors">
               Login
             </Link>
-            <Link to="/signup">
+            <Link to="/register">
               <Button variant="primary" size="sm" className="rounded-full px-6">
                 Sign up
               </Button>
@@ -127,7 +127,7 @@ export default function Header() {
               >
                 Login
               </Link>
-              <Link to="/signup" onClick={() => setMenuOpen(false)}>
+              <Link to="/register" onClick={() => setMenuOpen(false)}>
                 <Button variant="primary" size="sm" className="rounded-full px-6 w-full">
                   Sign up
                 </Button>
