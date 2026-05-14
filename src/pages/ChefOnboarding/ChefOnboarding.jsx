@@ -5,7 +5,8 @@ import * as z from 'zod';
 import { 
   Camera, Ship, Home, PartyPopper, User, Plus, MoveRight, 
   CloudUpload, Image, LayoutGrid, ShieldCheck, FileText, 
-  Banknote, AtSign, Globe, Check, Coffee, Utensils, Star
+  Banknote, AtSign, Globe, Check, Coffee, Utensils, Star,
+  Clock, MapPin, CreditCard, Lock, Eye, AlertCircle, ChevronDown, CheckCircle2
 } from 'lucide-react';
 import { OnboardingLayout } from './components/OnboardingLayout';
 import { Input } from '../../components/ui/Input';
@@ -14,6 +15,8 @@ import { Textarea } from '../../components/ui/Textarea';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { UploadArea } from '../../components/ui/UploadArea';
+import { Toggle } from '../../components/ui/Toggle';
+import { Calendar } from '../../components/ui/Calendar';
 import { cn } from '../../utils/cn';
 
 // --- Validation Schemas ---
@@ -42,6 +45,17 @@ const step2Schema = z.object({
   website: z.string().optional(),
 });
 
+const step3Schema = z.object({
+  instantBooking: z.boolean(),
+  serviceWindows: z.array(z.string()).min(1, 'Select at least one service window'),
+  travelRadius: z.number().min(5).max(100),
+  taxId: z.string().min(5, 'Required'),
+  currency: z.string().min(1, 'Required'),
+  termsAgreed: z.boolean().refine(val => val === true, 'You must agree to the terms'),
+  legalName: z.string().min(2, 'Required'),
+  digitalSignature: z.string().min(2, 'Required'),
+});
+
 const languagesList = ['ENGLISH', 'FRENCH', 'ITALIAN', 'JAPANESE', 'SPANISH'];
 const cuisinesList = [
   'Asian', 'Seafood chef', 'Pastry chef', 'FRENCH', 'Grill & Bbq', 'Kosher',
@@ -57,6 +71,11 @@ const ChefOnboarding = () => {
   const [selectedCuisines, setSelectedCuisines] = useState(['FRENCH', 'Vegetarian', 'Organic', 'Interfusion', 'Healthy meal prep']);
   const [selectedCategory, setSelectedCategory] = useState('PERSONAL');
   const [selectedMenuTier, setSelectedMenuTier] = useState('GOURMET');
+  
+  // Step 3 specific states
+  const [instantBooking, setInstantBooking] = useState(false);
+  const [selectedServiceWindows, setSelectedServiceWindows] = useState(['Dinner']);
+  const [travelRadius, setTravelRadius] = useState(45);
 
   const {
     register,
@@ -67,25 +86,20 @@ const ChefOnboarding = () => {
     trigger,
     formState: { errors, isSubmitting },
   } = useForm({
-    resolver: zodResolver(step === 1 ? step1Schema : step2Schema),
+    resolver: zodResolver(step === 1 ? step1Schema : step === 2 ? step2Schema : step3Schema),
     defaultValues: {
       languages: ['ENGLISH'],
       cuisines: ['FRENCH', 'Vegetarian', 'Organic', 'Interfusion', 'Healthy meal prep'],
       category: 'PERSONAL',
       bio: '',
       selectedMenuTier: 'GOURMET',
+      instantBooking: false,
+      serviceWindows: ['Dinner'],
+      travelRadius: 45,
+      currency: 'USD ($)',
+      termsAgreed: false,
     },
   });
-
-  const bioValue = watch('bio') || '';
-
-  const toggleItem = (list, setList, item, fieldName) => {
-    const newList = list.includes(item)
-      ? list.filter(i => i !== item)
-      : [...list, item];
-    setList(newList);
-    setValue(fieldName, newList, { shouldValidate: true });
-  };
 
   const nextStep = async () => {
     const isValid = await trigger();
@@ -97,7 +111,16 @@ const ChefOnboarding = () => {
       nextStep();
     } else {
       console.log('Onboarding complete:', data);
+      alert('Application submitted for approval!');
     }
+  };
+
+  const toggleItem = (list, setList, item, fieldName) => {
+    const newList = list.includes(item)
+      ? list.filter(i => i !== item)
+      : [...list, item];
+    setList(newList);
+    setValue(fieldName, newList, { shouldValidate: true });
   };
 
   const categories = [
@@ -114,7 +137,7 @@ const ChefOnboarding = () => {
   ];
 
   return (
-    <OnboardingLayout currentStep={step}>
+    <OnboardingLayout currentStep={step} wider={step === 3} noCard={step === 3}>
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-16">
         
         {step === 1 && (
@@ -187,9 +210,6 @@ const ChefOnboarding = () => {
                       {lang}
                     </button>
                   ))}
-                  <button type="button" className="w-10 h-8 flex items-center justify-center rounded-full border border-gray-100 text-gray-400 hover:border-gray-300">
-                    <Plus size={14} />
-                  </button>
                 </div>
               </div>
             </div>
@@ -478,25 +498,284 @@ const ChefOnboarding = () => {
           </div>
         )}
 
-        {/* Footer Action */}
-        <div className="flex flex-col items-center gap-4 pt-8">
-          <Button 
-            type="submit" 
-            disabled={isSubmitting}
-            className="bg-black hover:bg-gray-900 text-white px-12 py-5 rounded-none font-bold text-xs tracking-widest uppercase flex items-center gap-3 shadow-2xl transition-all hover:scale-[1.02]"
-          >
-            Continue <MoveRight size={16} />
-          </Button>
-          {step > 1 && (
-            <button 
-              type="button" 
-              onClick={() => setStep(prev => prev - 1)}
-              className="text-[10px] font-bold text-gray-400 uppercase tracking-widest hover:text-primary-900 transition-colors"
+        {step === 3 && (
+          <div className="grid lg:grid-cols-[1fr,320px] gap-12 animate-in fade-in slide-in-from-right-4 duration-500">
+            
+            {/* Left Column: Main Sections */}
+            <div className="flex flex-col gap-12">
+              
+              {/* Header */}
+              <div className="flex flex-col gap-4">
+                <h2 className="text-5xl font-serif text-primary-900">Availability & Publish</h2>
+                <p className="text-gray-500 max-w-2xl text-sm leading-relaxed font-medium">
+                  Refine your service schedule, connect your secure payout account, and finalize your application to join the global Epicurean network.
+                </p>
+              </div>
+
+              {/* Card 1: Service Availability */}
+              <div className="bg-white rounded-[40px] shadow-sm border border-gray-100 p-10 md:p-12 flex flex-col gap-10">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary-900 mb-2">Service Availability</h3>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="text-[8px] font-black text-gray-400 tracking-widest uppercase">Instant Booking</span>
+                    <Toggle checked={instantBooking} onChange={(val) => { setInstantBooking(val); setValue('instantBooking', val); }} />
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-[auto,1fr] gap-16">
+                  <Calendar />
+                  <div className="flex flex-col gap-8">
+                    <div className="flex flex-col gap-4">
+                      <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Service Windows</label>
+                      <div className="flex flex-col gap-3">
+                        {['Dinner', 'Brunch', 'Lunch'].map((window) => (
+                          <button
+                            key={window}
+                            type="button"
+                            onClick={() => toggleItem(selectedServiceWindows, setSelectedServiceWindows, window, 'serviceWindows')}
+                            className={cn(
+                              "flex items-center justify-between p-4 rounded-xl border transition-all text-left",
+                              selectedServiceWindows.includes(window)
+                                ? "border-accent bg-[#FFF9E6]"
+                                : "border-gray-100 bg-white hover:border-gray-200"
+                            )}
+                          >
+                            <div className="flex items-center gap-3">
+                              {window === 'Dinner' && <Utensils size={18} className="text-accent" />}
+                              {window === 'Brunch' && <Coffee size={18} className="text-accent" />}
+                              {window === 'Lunch' && <Utensils size={18} className="text-accent" />}
+                              <span className="text-xs font-bold text-primary-900">{window}</span>
+                            </div>
+                            {selectedServiceWindows.includes(window) && (
+                              <span className="text-[8px] font-black text-accent tracking-widest uppercase">Active</span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-4">
+                      <div className="flex justify-between items-center">
+                        <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Travel Radius</label>
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <div className="flex justify-between items-end mb-2">
+                          <div className="flex flex-col">
+                            <span className="text-xs font-bold text-primary-900">Up to {travelRadius} miles</span>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-[9px] font-bold text-gray-400 block uppercase mb-0.5">Los Angeles,</span>
+                            <span className="text-[9px] font-bold text-gray-400 block uppercase">CA</span>
+                          </div>
+                        </div>
+                        <input 
+                          type="range" 
+                          min="5" 
+                          max="100" 
+                          value={travelRadius} 
+                          onChange={(e) => {
+                            const val = parseInt(e.target.value);
+                            setTravelRadius(val);
+                            setValue('travelRadius', val);
+                          }}
+                          className="w-full h-1 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-[#B8860B]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 2: Payment & Payouts */}
+              <div className="bg-white rounded-[40px] shadow-sm border border-gray-100 p-10 md:p-12 flex flex-col gap-10">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-gray-50 rounded-xl">
+                    <CreditCard size={24} className="text-primary-900" />
+                  </div>
+                  <div className="flex flex-col">
+                    <h3 className="text-2xl font-bold text-primary-900 mb-1">Payment & Payouts</h3>
+                    <p className="text-xs text-gray-400 font-medium">We use Stripe Connect to ensure fast and secure transactions.</p>
+                  </div>
+                </div>
+
+                <div className="bg-[#F8F9FA] rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-8 border border-gray-100">
+                  <div className="flex items-center gap-6">
+                    <div className="w-16 h-10 bg-[#635BFF] rounded-lg flex items-center justify-center p-2">
+                      <span className="text-white font-black text-xs">stripe</span>
+                    </div>
+                    <div className="flex flex-col">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-[10px] font-bold text-gray-400">Status:</span>
+                        <span className="text-[10px] font-bold text-red-500">Not Connected</span>
+                      </div>
+                      <p className="text-[10px] text-gray-400 font-medium max-w-[180px]">Connect your account to accept client payments.</p>
+                    </div>
+                  </div>
+                  <Button className="bg-black hover:bg-gray-900 text-white text-[9px] font-black tracking-[0.2em] px-8 py-4 rounded-full uppercase shadow-lg">
+                    Set Up Stripe
+                  </Button>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="flex flex-col gap-3">
+                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Tax Identification Number</label>
+                    <Input placeholder="XX-XXXXXXX" {...register('taxId')} error={errors.taxId?.message} className="h-14 bg-[#FAFAFA] border-transparent rounded-2xl" />
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Currency Preference</label>
+                    <div className="relative">
+                      <Select 
+                        options={[
+                          { value: 'USD ($)', label: 'USD ($)' },
+                          { value: 'EUR (€)', label: 'EUR (€)' },
+                          { value: 'GBP (£)', label: 'GBP (£)' }
+                        ]}
+                        {...register('currency')}
+                        error={errors.currency?.message}
+                        className="h-14 bg-[#FAFAFA] border-transparent rounded-2xl"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 3: Platform Terms & Escrow */}
+              <div className="bg-white rounded-[40px] shadow-sm border border-gray-100 p-10 md:p-12 flex flex-col gap-10">
+                <h3 className="text-2xl font-bold text-primary-900">Platform Terms & Escrow</h3>
+                
+                <div className="bg-[#F8F9FA] rounded-3xl p-8 max-h-[320px] overflow-y-auto border border-gray-100 custom-scrollbar">
+                  <div className="flex flex-col gap-6 text-xs leading-relaxed text-gray-500 font-medium">
+                    <div>
+                      <h4 className="font-bold text-primary-900 mb-2">1. The Epicurean Standard</h4>
+                      <p>Epicurean serves as a facilitator for bespoke culinary experiences. By joining our platform, you agree to maintain the highest standards of food safety, professional conduct, and aesthetic presentation. All chefs are independent contractors and are responsible for their own insurance and certifications.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-primary-900 mb-2">2. Financial Escrow Policy</h4>
+                      <p>To protect both the host and the chef, Epicurean utilizes a secure escrow system. Funds are collected at the time of booking and held until 24 hours after the service has been successfully completed. Cancellations are subject to our tiered refund policy.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-primary-900 mb-2">3. Privacy & Non-Disclosure</h4>
+                      <p>You may be granted access to the private residences of high-net-worth individuals. Absolute discretion and confidentiality regarding client identity, location, and property are mandatory conditions of your membership.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-2">
+                  <input 
+                    type="checkbox" 
+                    id="terms"
+                    {...register('termsAgreed')}
+                    className="mt-1 w-5 h-5 rounded border-gray-200 text-accent focus:ring-accent"
+                  />
+                  <label htmlFor="terms" className="text-xs text-gray-500 font-medium leading-relaxed">
+                    I have read and agree to the Epicurean Terms of Service and Professional Standards.
+                  </label>
+                </div>
+                {errors.termsAgreed && <p className="text-xs text-red-500">{errors.termsAgreed.message}</p>}
+
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="flex flex-col gap-3">
+                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Full Legal Name</label>
+                    <div className="h-28 rounded-3xl border border-gray-100 bg-[#FAFAFA] flex items-center justify-center p-6 relative">
+                      <Input 
+                        placeholder="Sign within this field" 
+                        {...register('legalName')} 
+                        className="bg-transparent border-none text-center font-serif text-xl focus:ring-0 italic" 
+                      />
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <label className="text-[10px] font-black text-gray-400 tracking-widest uppercase">Digital Signature</label>
+                    <div className="h-28 rounded-3xl border border-gray-100 bg-[#FAFAFA] flex items-center justify-center p-6 relative">
+                      <Input 
+                        placeholder="Sign within this field" 
+                        {...register('digitalSignature')} 
+                        className="bg-transparent border-none text-center font-serif text-xl focus:ring-0 italic" 
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Sidebar */}
+            <div className="flex flex-col gap-8 lg:sticky lg:top-32 h-fit mt-[180px]">
+              <div className="bg-white rounded-[40px] shadow-sm border border-gray-100 p-8 flex flex-col gap-8">
+                <h3 className="text-xl font-bold text-primary-900">Onboarding Summary</h3>
+                
+                <div className="flex flex-col gap-6">
+                  {[
+                    { label: 'Identity & Background', status: 'VERIFIED', icon: CheckCircle2, active: true },
+                    { label: 'Culinary Signature', status: 'COMPLETED', icon: CheckCircle2, active: true },
+                    { label: 'Portfolio Media', status: '12 ASSETS UPLOADED', icon: CheckCircle2, active: true },
+                    { label: 'Payment Setup', status: 'ACTION REQUIRED', icon: AlertCircle, active: false },
+                  ].map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-4">
+                      <item.icon size={18} className={cn(item.active ? "text-[#2E7D32]" : "text-gray-200")} />
+                      <div className="flex flex-col">
+                        <span className="text-[11px] font-bold text-primary-900 leading-tight">{item.label}</span>
+                        <span className={cn("text-[8px] font-black tracking-widest uppercase mt-1", item.active ? "text-[#2E7D32]" : "text-red-500")}>
+                          {item.status}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-col gap-4 pt-4 border-t border-gray-50">
+                  <Button 
+                    type="submit" 
+                    className="bg-black hover:bg-gray-900 text-white w-full py-5 rounded-xl font-black text-[9px] tracking-[0.2em] uppercase shadow-xl"
+                  >
+                    Submit for Approval
+                  </Button>
+                  <Button variant="outline" className="w-full py-5 rounded-xl font-black text-[9px] tracking-[0.2em] uppercase border-gray-100 hover:bg-gray-50">
+                    Profile Preview
+                  </Button>
+                </div>
+
+                <div className="flex justify-between items-center px-2">
+                  <button type="button" onClick={() => setStep(2)} className="text-[9px] font-black text-gray-400 tracking-widest uppercase hover:text-primary-900">Back</button>
+                  <button type="button" className="text-[9px] font-black text-gray-400 tracking-widest uppercase hover:text-primary-900">Save Draft</button>
+                </div>
+              </div>
+
+              {/* Trust Badge */}
+              <div className="bg-[#FAFAFA] rounded-[32px] p-6 border border-gray-100 flex flex-col items-center text-center gap-4">
+                <span className="text-[8px] font-black text-gray-400 tracking-[0.2em] uppercase">Elite Concierge Trust</span>
+                <div className="flex gap-6 text-gray-300">
+                  <ShieldCheck size={20} />
+                  <Lock size={20} />
+                  <ShieldCheck size={20} />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Footer Action (Step 1 & 2 only) */}
+        {step < 3 && (
+          <div className="flex flex-col items-center gap-4 pt-8">
+            <Button 
+              type="submit" 
+              disabled={isSubmitting}
+              className="bg-black hover:bg-gray-900 text-white px-12 py-5 rounded-none font-bold text-xs tracking-widest uppercase flex items-center gap-3 shadow-2xl transition-all hover:scale-[1.02]"
             >
-              Go Back
-            </button>
-          )}
-        </div>
+              Continue <MoveRight size={16} />
+            </Button>
+            {step > 1 && (
+              <button 
+                type="button" 
+                onClick={() => setStep(prev => prev - 1)}
+                className="text-[10px] font-bold text-gray-400 uppercase tracking-widest hover:text-primary-900 transition-colors"
+              >
+                Go Back
+              </button>
+            )}
+          </div>
+        )}
 
       </form>
     </OnboardingLayout>

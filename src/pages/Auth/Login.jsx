@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Mail, Lock, Eye, EyeOff, LogIn } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from './AuthLayout';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -16,6 +16,7 @@ const loginSchema = z.object({
 });
 
 const Login = () => {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   
   const {
@@ -33,7 +34,7 @@ const Login = () => {
 
   const onSubmit = (data) => {
     console.log('Login attempt:', data);
-    // Logic for login would go here
+    navigate('/');
   };
 
   return (

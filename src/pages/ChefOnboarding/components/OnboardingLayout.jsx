@@ -37,19 +37,31 @@ const Stepper = ({ currentStep }) => {
   );
 };
 
-const OnboardingLayout = ({ children, currentStep = 1, title = "Artisan Onboarding" }) => {
+const OnboardingLayout = ({ children, currentStep = 1, title = "Artisan Onboarding", wider = false, noCard = false }) => {
   return (
     <div className="min-h-screen bg-[#F5F5F0] flex flex-col items-center pt-32 pb-20 px-6">
       {/* Header */}
-      <div className="w-full max-w-4xl flex justify-between items-center mb-12">
+      <div className={cn(
+        "w-full flex justify-between items-center mb-12",
+        wider ? "max-w-6xl" : "max-w-4xl"
+      )}>
         <span className="text-sm font-bold text-primary-900 uppercase tracking-widest">{title}</span>
         <Stepper currentStep={currentStep} />
       </div>
 
-      {/* Content Card */}
-      <div className="w-full max-w-4xl bg-white rounded-[40px] shadow-sm border border-gray-100 p-8 md:p-16">
-        {children}
-      </div>
+      {/* Content */}
+      {noCard ? (
+        <div className={cn("w-full", wider ? "max-w-6xl" : "max-w-4xl")}>
+          {children}
+        </div>
+      ) : (
+        <div className={cn(
+          "w-full bg-white rounded-[40px] shadow-sm border border-gray-100 p-8 md:p-16",
+          wider ? "max-w-6xl" : "max-w-4xl"
+        )}>
+          {children}
+        </div>
+      )}
     </div>
   );
 };
