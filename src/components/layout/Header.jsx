@@ -12,12 +12,15 @@ export default function Header() {
   // Check login state
   useEffect(() => {
     const checkAuth = () => {
-      const user = localStorage.getItem('user');
-      setIsLoggedIn(!!user);
+      const userStr = localStorage.getItem('user');
+      if (userStr) {
+        setIsLoggedIn(true);
+      } else {
+        setIsLoggedIn(false);
+      }
     };
 
     checkAuth();
-    // Listen for storage changes (for cross-tab or same-tab updates)
     window.addEventListener('storage', checkAuth);
     return () => window.removeEventListener('storage', checkAuth);
   }, []);
@@ -95,7 +98,10 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-4">
             {isLoggedIn ? (
               <div className="flex items-center gap-2 bg-gray-50 p-1.5 rounded-full border border-gray-100">
-                <Link to="/dashboard" className="flex items-center gap-2 text-sm font-bold text-primary-900 hover:bg-white transition-all px-4 py-2 rounded-full">
+                <Link 
+                  to={JSON.parse(localStorage.getItem('user') || '{}').role === 'chef' ? "/chef-dashboard" : "/dashboard"} 
+                  className="flex items-center gap-2 text-sm font-bold text-primary-900 hover:bg-white transition-all px-4 py-2 rounded-full"
+                >
                   <User size={16} className="text-accent" />
                   Dashboard
                 </Link>
@@ -177,7 +183,7 @@ export default function Header() {
               {isLoggedIn ? (
                 <>
                   <Link
-                    to="/dashboard"
+                    to={JSON.parse(localStorage.getItem('user') || '{}').role === 'chef' ? "/chef-dashboard" : "/dashboard"}
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center justify-center gap-3 text-sm font-bold text-primary-900 bg-gray-50 hover:bg-primary-50 transition-all duration-200 py-4 px-4 rounded-2xl w-full"
                   >

@@ -9,6 +9,12 @@ import ChefEarnings from './components/ChefEarnings';
 import ChefProfileSettings from './components/ChefProfileSettings';
 
 const ChefDashboard = () => {
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  
+  if (user.role !== 'chef') {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return (
     <div className="flex bg-[#FAFAFA] min-h-screen pt-20">
       {/* Sidebar: desktop only */}

@@ -41,13 +41,19 @@ const Register = () => {
 
   const onSubmit = (data) => {
     console.log('Registration attempt:', data);
-    // Mock register success
-    localStorage.setItem('user', JSON.stringify({ email: data.email, name: data.fullName }));
+    // Mock register success logic
+    // Consolidating 'guest' to 'user' for dashboard consistency, or just using the role as is
+    const role = data.role === 'guest' ? 'user' : 'chef';
+    localStorage.setItem('user', JSON.stringify({ 
+      email: data.email, 
+      name: data.fullName,
+      role: role
+    }));
     
-    if (data.role === 'chef') {
+    if (role === 'chef') {
       navigate('/chef-onboarding');
     } else {
-      navigate('/');
+      navigate('/dashboard');
     }
   };
 

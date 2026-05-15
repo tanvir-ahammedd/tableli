@@ -11,6 +11,12 @@ import SavedChefs from './components/SavedChefs';
 import Profile from './components/Profile';
 
 const Dashboard = () => {
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+  if (user.role === 'chef') {
+    return <Navigate to="/chef-dashboard" replace />;
+  }
+
   return (
     <div className="flex bg-[#FAFAFA] min-h-screen pt-20">
       {/* Sidebar: desktop only */}

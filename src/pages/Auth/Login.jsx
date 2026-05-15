@@ -34,9 +34,21 @@ const Login = () => {
 
   const onSubmit = (data) => {
     console.log('Login attempt:', data);
-    // Mock login success
-    localStorage.setItem('user', JSON.stringify({ email: data.email, name: 'Tanvir' }));
-    navigate('/');
+    // Mock login success logic
+    // For testing: emails with 'chef' in them will be treated as chefs
+    const role = data.email.toLowerCase().includes('chef') ? 'chef' : 'user';
+    localStorage.setItem('user', JSON.stringify({ 
+      email: data.email, 
+      name: 'Tanvir',
+      role: role 
+    }));
+    
+    // Redirect based on role
+    if (role === 'chef') {
+      navigate('/chef-dashboard');
+    } else {
+      navigate('/dashboard');
+    }
   };
 
   return (
