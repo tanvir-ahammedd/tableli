@@ -12,6 +12,7 @@ import ChefProfile from './pages/ChefProfile/ChefProfile';
 import { Login } from './pages/Auth/Login';
 import { Register } from './pages/Auth/Register';
 import { ChefOnboarding } from './pages/ChefOnboarding/ChefOnboarding';
+import Dashboard from './pages/Dashboard/Dashboard';
 import ScrollToTop from './components/layout/ScrollToTop';
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/chef-onboarding" element={<ChefOnboarding />} />
+            <Route path="/dashboard/*" element={<Dashboard />} />
           </Routes>
         </main>
         <Footer />

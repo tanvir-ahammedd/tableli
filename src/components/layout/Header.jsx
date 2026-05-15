@@ -57,6 +57,9 @@ export default function Header() {
 
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center gap-4">
+            <Link to="/dashboard" className="text-sm font-medium text-gray-700 hover:text-primary-900 transition-colors px-4">
+              Dashboard
+            </Link>
             <Link to="/login" className="text-sm font-medium text-gray-700 hover:text-primary-900 transition-colors">
               Login
             </Link>
