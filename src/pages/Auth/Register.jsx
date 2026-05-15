@@ -41,6 +41,9 @@ const Register = () => {
 
   const onSubmit = (data) => {
     console.log('Registration attempt:', data);
+    // Mock register success
+    localStorage.setItem('user', JSON.stringify({ email: data.email, name: data.fullName }));
+    
     if (data.role === 'chef') {
       navigate('/chef-onboarding');
     } else {

@@ -23,6 +23,7 @@ const Input = React.forwardRef(({ className, icon: Icon, error, ...props }, ref)
         <p className="mt-1 text-xs text-red-500">{error}</p>
       )}
     </div>
+    
   );
 });
 

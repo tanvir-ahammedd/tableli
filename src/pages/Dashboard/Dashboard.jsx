@@ -3,6 +3,9 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { DashboardSidebar } from './components/DashboardSidebar';
 import DashboardOverview from './components/DashboardOverview';
 import MyBookings from './components/MyBookings';
+import BookingDetails from './components/BookingDetails';
+import ManageBooking from './components/ManageBooking';
+import Payments from './components/Payments';
 import SavedChefs from './components/SavedChefs';
 import Profile from './components/Profile';
 
@@ -14,6 +17,9 @@ const Dashboard = () => {
         <Routes>
           <Route index element={<DashboardOverview />} />
           <Route path="bookings" element={<MyBookings />} />
+          <Route path="bookings/:id" element={<BookingDetails />} />
+          <Route path="bookings/:id/manage" element={<ManageBooking />} />
+          <Route path="payments" element={<Payments />} />
           <Route path="saved" element={<SavedChefs />} />
           <Route path="messages" element={<div className="p-20 text-center text-gray-400">Message center integration coming soon.</div>} />
           <Route path="profile" element={<Profile />} />

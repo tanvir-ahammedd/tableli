@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Star, 
   MapPin, 
@@ -13,6 +14,7 @@ import { Button } from '../../../components/ui/Button';
 import { Badge } from '../../../components/ui/Badge';
 
 const SavedChefs = () => {
+  const navigate = useNavigate();
   const savedChefs = [
     {
       id: 1,
@@ -110,7 +112,10 @@ const SavedChefs = () => {
                     <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Starting from</span>
                     <span className="text-lg font-bold text-primary-900">{chef.price}<span className="text-[10px] text-gray-400">/pp</span></span>
                   </div>
-                  <Button className="rounded-full bg-primary-900 text-white hover:bg-black text-[9px] font-black tracking-widest uppercase px-6 py-3 shadow-lg">
+                  <Button 
+                    className="rounded-full bg-primary-900 text-white hover:bg-black text-[9px] font-black tracking-widest uppercase px-6 py-3 shadow-lg"
+                    onClick={() => navigate('/chef-profile')}
+                  >
                     Book Now
                   </Button>
                 </div>
@@ -120,7 +125,10 @@ const SavedChefs = () => {
         ))}
 
         {/* Placeholder for adding more */}
-        <button className="flex flex-col items-center justify-center p-12 rounded-[32px] border-2 border-dashed border-gray-100 bg-gray-50/30 hover:bg-gray-50 hover:border-accent transition-all group gap-4 min-h-[450px]">
+        <button 
+          onClick={() => navigate('/browse-chefs')}
+          className="flex flex-col items-center justify-center p-12 rounded-[32px] border-2 border-dashed border-gray-100 bg-gray-50/30 hover:bg-gray-50 hover:border-accent transition-all group gap-4 min-h-[450px]"
+        >
           <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-gray-300 group-hover:text-accent group-hover:scale-110 transition-all shadow-sm">
             <ChefHat size={32} />
           </div>

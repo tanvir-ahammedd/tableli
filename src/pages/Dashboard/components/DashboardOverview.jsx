@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Calendar, 
   MapPin, 
@@ -14,6 +15,8 @@ import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 
 const DashboardOverview = () => {
+  const navigate = useNavigate();
+
   // Mock data for upcoming booking
   const nextBooking = {
     chefName: "Chef Julian Vasseur",
@@ -29,7 +32,6 @@ const DashboardOverview = () => {
     { label: "Total Bookings", value: "12", icon: Calendar, color: "bg-blue-50 text-blue-600" },
     { label: "Saved Chefs", value: "8", icon: ChefHat, color: "bg-orange-50 text-orange-600" },
     { label: "Account Status", value: "Verified", icon: ShieldCheck, color: "bg-green-50 text-green-600" },
-    { label: "Active Plan", value: "Elite", icon: Star, color: "bg-purple-50 text-purple-600" },
   ];
 
   return (
@@ -43,7 +45,14 @@ const DashboardOverview = () => {
       {/* Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {stats.map((stat, idx) => (
-          <Card key={idx} className="p-6 border-transparent bg-white shadow-sm hover:shadow-md transition-shadow">
+          <Card 
+            key={idx} 
+            className="p-6 border-transparent bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+            onClick={() => {
+              if (stat.label === "Total Bookings") navigate('/dashboard/bookings');
+              if (stat.label === "Saved Chefs") navigate('/dashboard/saved');
+            }}
+          >
             <div className="flex flex-col gap-4">
               <div className={`w-10 h-10 rounded-xl ${stat.color} flex items-center justify-center`}>
                 <stat.icon size={20} />
@@ -63,7 +72,13 @@ const DashboardOverview = () => {
         <div className="lg:col-span-2 flex flex-col gap-6">
           <div className="flex items-center justify-between">
             <h3 className="text-xl font-bold text-primary-900">Upcoming Experience</h3>
-            <Button variant="ghost" className="text-accent text-xs font-bold hover:bg-transparent">View All Bookings <ArrowRight size={14} className="ml-2" /></Button>
+            <Button 
+              variant="ghost" 
+              className="text-accent text-xs font-bold hover:bg-transparent"
+              onClick={() => navigate('/dashboard/bookings')}
+            >
+              View All Bookings <ArrowRight size={14} className="ml-2" />
+            </Button>
           </div>
           
           <Card className="overflow-hidden border-transparent shadow-xl relative group">
@@ -101,8 +116,19 @@ const DashboardOverview = () => {
                 </div>
 
                 <div className="flex gap-4 pt-2">
-                  <Button className="flex-1 rounded-full bg-primary-900 text-white hover:bg-black text-[10px] font-black tracking-widest uppercase py-4 shadow-lg">Manage Booking</Button>
-                  <Button variant="outline" className="rounded-full border-gray-100 hover:bg-gray-50 text-[10px] font-black tracking-widest uppercase px-6">Message Chef</Button>
+                  <Button 
+                    className="flex-1 rounded-full bg-primary-900 text-white hover:bg-black text-[10px] font-black tracking-widest uppercase py-4 shadow-lg"
+                    onClick={() => navigate('/dashboard/bookings')}
+                  >
+                    Manage Booking
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    className="rounded-full border-gray-100 hover:bg-gray-50 text-[10px] font-black tracking-widest uppercase px-6"
+                    onClick={() => navigate('/dashboard/messages')}
+                  >
+                    Message Chef
+                  </Button>
                 </div>
               </div>
             </div>
@@ -114,13 +140,21 @@ const DashboardOverview = () => {
           <div className="flex flex-col gap-6">
             <h3 className="text-xl font-bold text-primary-900">Quick Actions</h3>
             <div className="grid gap-3">
-              <Button variant="outline" className="justify-start gap-4 h-16 px-6 border-gray-100 rounded-2xl hover:border-accent group transition-all">
+              <Button 
+                variant="outline" 
+                className="justify-start gap-4 h-16 px-6 border-gray-100 rounded-2xl hover:border-accent group transition-all"
+                onClick={() => navigate('/browse-chefs')}
+              >
                 <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-accent/10 transition-colors">
                   <ChefHat size={18} className="text-primary-900 group-hover:text-accent" />
                 </div>
                 <span className="text-sm font-bold text-gray-700">Browse New Chefs</span>
               </Button>
-              <Button variant="outline" className="justify-start gap-4 h-16 px-6 border-gray-100 rounded-2xl hover:border-accent group transition-all">
+              <Button 
+                variant="outline" 
+                className="justify-start gap-4 h-16 px-6 border-gray-100 rounded-2xl hover:border-accent group transition-all"
+                onClick={() => navigate('/dashboard/payments')}
+              >
                 <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-accent/10 transition-colors">
                   <CreditCard size={18} className="text-primary-900 group-hover:text-accent" />
                 </div>

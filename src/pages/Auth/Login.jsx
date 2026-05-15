@@ -34,6 +34,8 @@ const Login = () => {
 
   const onSubmit = (data) => {
     console.log('Login attempt:', data);
+    // Mock login success
+    localStorage.setItem('user', JSON.stringify({ email: data.email, name: 'Tanvir' }));
     navigate('/');
   };
 

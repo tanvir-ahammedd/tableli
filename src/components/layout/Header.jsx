@@ -1,14 +1,38 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { LogOut, User } from 'lucide-react';
 import { Button } from '../ui/Button';
 
 export default function Header() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // Check login state
+  useEffect(() => {
+    const checkAuth = () => {
+      const user = localStorage.getItem('user');
+      setIsLoggedIn(!!user);
+    };
+
+    checkAuth();
+    // Listen for storage changes (for cross-tab or same-tab updates)
+    window.addEventListener('storage', checkAuth);
+    return () => window.removeEventListener('storage', checkAuth);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    setIsLoggedIn(false);
+    window.location.href = '/'; // Redirect to home
+  };
 
   // Close menu on route change
   useEffect(() => {
     setMenuOpen(false);
+    // Also re-check auth on route change in case login happened
+    const user = localStorage.getItem('user');
+    setIsLoggedIn(!!user);
   }, [location.pathname]);
 
   // Prevent body scroll when menu is open
@@ -57,17 +81,32 @@ export default function Header() {
 
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center gap-4">
-            <Link to="/dashboard" className="text-sm font-medium text-gray-700 hover:text-primary-900 transition-colors px-4">
-              Dashboard
-            </Link>
-            <Link to="/login" className="text-sm font-medium text-gray-700 hover:text-primary-900 transition-colors">
-              Login
-            </Link>
-            <Link to="/register">
-              <Button variant="primary" size="sm" className="rounded-full px-6">
-                Sign up
-              </Button>
-            </Link>
+            {isLoggedIn ? (
+              <div className="flex items-center gap-2 bg-gray-50 p-1.5 rounded-full border border-gray-100">
+                <Link to="/dashboard" className="flex items-center gap-2 text-sm font-bold text-primary-900 hover:bg-white transition-all px-4 py-2 rounded-full">
+                  <User size={16} className="text-accent" />
+                  Dashboard
+                </Link>
+                <button 
+                  onClick={handleLogout}
+                  className="flex items-center justify-center w-10 h-10 rounded-full bg-white text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all border border-transparent hover:border-red-100 group shadow-sm"
+                  title="Logout"
+                >
+                  <LogOut size={18} className="group-hover:-translate-x-0.5 transition-transform" />
+                </button>
+              </div>
+            ) : (
+              <>
+                <Link to="/login" className="text-sm font-medium text-gray-700 hover:text-primary-900 transition-colors">
+                  Login
+                </Link>
+                <Link to="/register">
+                  <Button variant="primary" size="sm" className="rounded-full px-6">
+                    Sign up
+                  </Button>
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile: Hamburger Button */}
@@ -123,18 +162,40 @@ export default function Header() {
 
             {/* Mobile Auth Buttons */}
             <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-gray-100">
-              <Link
-                to="/login"
-                onClick={() => setMenuOpen(false)}
-                className="block text-center text-sm font-semibold text-gray-800 border border-gray-300 hover:border-primary-900 hover:text-primary-900 transition-all duration-200 py-3 px-4 rounded-full w-full"
-              >
-                Login
-              </Link>
-              <Link to="/register" onClick={() => setMenuOpen(false)}>
-                <Button variant="primary" size="sm" className="rounded-full px-6 w-full">
-                  Sign up
-                </Button>
-              </Link>
+              {isLoggedIn ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-center gap-3 text-sm font-bold text-primary-900 bg-gray-50 hover:bg-primary-50 transition-all duration-200 py-4 px-4 rounded-2xl w-full"
+                  >
+                    <User size={18} className="text-accent" />
+                    Dashboard Overview
+                  </Link>
+                  <button 
+                    onClick={handleLogout}
+                    className="flex items-center justify-center gap-3 text-sm font-black text-red-600 bg-red-50 hover:bg-red-100 transition-all duration-200 py-4 px-4 rounded-2xl w-full uppercase tracking-widest"
+                  >
+                    <LogOut size={18} />
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={() => setMenuOpen(false)}
+                    className="block text-center text-sm font-semibold text-gray-800 border border-gray-300 hover:border-primary-900 hover:text-primary-900 transition-all duration-200 py-3 px-4 rounded-full w-full"
+                  >
+                    Login
+                  </Link>
+                  <Link to="/register" onClick={() => setMenuOpen(false)}>
+                    <Button variant="primary" size="sm" className="rounded-full px-6 w-full">
+                      Sign up
+                    </Button>
+                  </Link>
+                </>
+              )}
             </div>
           </nav>
         </div>

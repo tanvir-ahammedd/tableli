@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Search, 
   Filter, 
@@ -17,6 +18,7 @@ import { Badge } from '../../../components/ui/Badge';
 import { cn } from '../../../utils/cn';
 
 const MyBookings = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('upcoming');
 
   const bookings = {
@@ -163,10 +165,17 @@ const MyBookings = () => {
                   </div>
 
                   <div className="flex md:flex-col gap-3">
-                    <Button className="flex-1 md:w-40 py-3 rounded-xl bg-primary-900 text-white text-[10px] font-black tracking-widest uppercase shadow-lg">
+                    <Button 
+                      className="flex-1 md:w-40 py-3 rounded-xl bg-primary-900 text-white text-[10px] font-black tracking-widest uppercase shadow-lg"
+                      onClick={() => navigate(`/dashboard/bookings/${booking.id}/manage`)}
+                    >
                       {activeTab === 'upcoming' ? 'Manage' : 'Re-book'}
                     </Button>
-                    <Button variant="outline" className="flex-1 md:w-40 py-3 rounded-xl border-gray-100 text-[10px] font-black tracking-widest uppercase">
+                    <Button 
+                      variant="outline" 
+                      className="flex-1 md:w-40 py-3 rounded-xl border-gray-100 text-[10px] font-black tracking-widest uppercase"
+                      onClick={() => navigate(`/dashboard/bookings/${booking.id}`)}
+                    >
                       {activeTab === 'upcoming' ? 'Details' : 'Invoice'}
                     </Button>
                   </div>
@@ -183,7 +192,12 @@ const MyBookings = () => {
               <h3 className="text-xl font-bold text-primary-900">No {activeTab} bookings</h3>
               <p className="text-sm text-gray-500 max-w-xs font-medium">You haven't scheduled any experiences yet. Start by browsing our elite chefs.</p>
             </div>
-            <Button className="bg-primary-900 text-white rounded-full px-10 py-4 text-[10px] font-black tracking-widest uppercase shadow-xl">Browse Chefs</Button>
+            <Button 
+              className="bg-primary-900 text-white rounded-full px-10 py-4 text-[10px] font-black tracking-widest uppercase shadow-xl"
+              onClick={() => navigate('/browse-chefs')}
+            >
+              Browse Chefs
+            </Button>
           </div>
         )}
       </div>
