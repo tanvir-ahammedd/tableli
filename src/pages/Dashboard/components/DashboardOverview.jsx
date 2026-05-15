@@ -35,31 +35,31 @@ const DashboardOverview = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="flex flex-col gap-6 md:gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Welcome Header */}
       <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-serif text-primary-900 italic">Welcome back, Tanvir</h1>
-        <p className="text-gray-500 font-medium">Your next culinary experience is scheduled in 9 days.</p>
+        <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">Welcome back, Tanvir</h1>
+        <p className="text-gray-500 font-medium text-sm md:text-base">Your next culinary experience is scheduled in 9 days.</p>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
         {stats.map((stat, idx) => (
           <Card 
             key={idx} 
-            className="p-6 border-transparent bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+            className="p-4 md:p-6 border-transparent bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer"
             onClick={() => {
               if (stat.label === "Total Bookings") navigate('/dashboard/bookings');
               if (stat.label === "Saved Chefs") navigate('/dashboard/saved');
             }}
           >
-            <div className="flex flex-col gap-4">
-              <div className={`w-10 h-10 rounded-xl ${stat.color} flex items-center justify-center`}>
-                <stat.icon size={20} />
+            <div className="flex flex-col gap-3 md:gap-4">
+              <div className={`w-9 h-9 md:w-10 md:h-10 rounded-xl ${stat.color} flex items-center justify-center`}>
+                <stat.icon size={18} />
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] font-bold text-gray-400 tracking-widest uppercase">{stat.label}</span>
-                <span className="text-2xl font-bold text-primary-900">{stat.value}</span>
+                <span className="text-[9px] md:text-[10px] font-bold text-gray-400 tracking-widest uppercase">{stat.label}</span>
+                <span className="text-xl md:text-2xl font-bold text-primary-900">{stat.value}</span>
               </div>
             </div>
           </Card>
@@ -67,7 +67,7 @@ const DashboardOverview = () => {
       </div>
 
       {/* Next Booking & Activity */}
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
         {/* Next Booking Featured Card */}
         <div className="lg:col-span-2 flex flex-col gap-6">
           <div className="flex items-center justify-between">
@@ -83,16 +83,16 @@ const DashboardOverview = () => {
           
           <Card className="overflow-hidden border-transparent shadow-xl relative group">
             <div className="flex flex-col md:flex-row">
-              <div className="md:w-2/5 relative h-64 md:h-auto">
+              <div className="md:w-2/5 relative h-52 md:h-auto">
                 <img src={nextBooking.image} alt={nextBooking.chefName} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute top-4 left-4">
                   <Badge variant="success" className="bg-white/90 backdrop-blur-md text-green-700 border-none font-black px-4">{nextBooking.status}</Badge>
                 </div>
               </div>
-              <div className="md:w-3/5 p-8 flex flex-col gap-6 bg-white">
+              <div className="md:w-3/5 p-5 md:p-8 flex flex-col gap-4 md:gap-6 bg-white">
                 <div className="flex flex-col gap-1">
                   <span className="text-[10px] font-bold text-accent tracking-[0.2em] uppercase">Private Chef Experience</span>
-                  <h4 className="text-2xl font-serif text-primary-900">{nextBooking.chefName}</h4>
+                  <h4 className="text-xl md:text-2xl font-serif text-primary-900">{nextBooking.chefName}</h4>
                 </div>
 
                 <div className="grid grid-cols-2 gap-y-4">

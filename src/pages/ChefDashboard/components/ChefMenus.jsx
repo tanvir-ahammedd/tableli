@@ -147,7 +147,7 @@ const ChefMenus = () => {
       {isEditing && (
         <div className="fixed inset-0 z-[100] flex items-center justify-end">
           <div className="absolute inset-0 bg-primary-900/40 backdrop-blur-sm animate-in fade-in duration-500" onClick={(e) => { e.stopPropagation(); handleCancel(); }} />
-          <div className="relative w-full max-w-xl h-full bg-white shadow-2xl animate-in slide-in-from-right duration-500 p-12 overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-full h-full bg-white shadow-2xl animate-in slide-in-from-right duration-500 p-6 md:p-12 overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex flex-col gap-10">
               <div className="flex items-center justify-between">
                 <div className="flex flex-col gap-1">
@@ -294,26 +294,26 @@ const ChefMenus = () => {
         </div>
       )}
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-4xl font-serif text-primary-900 italic">My Menus</h1>
-          <p className="text-gray-500 font-medium">Create and manage your signature culinary offerings.</p>
+          <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">My Menus</h1>
+          <p className="text-gray-500 font-medium text-sm md:text-base">Create and manage your signature culinary offerings.</p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="relative">
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1 md:flex-none">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
             <Input
               placeholder="Search menus..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 h-11 w-64 bg-white border-gray-100 rounded-xl focus:ring-accent"
+              className="pl-10 h-11 w-full md:w-64 bg-white border-gray-100 rounded-xl focus:ring-accent"
             />
           </div>
           <Button
             onClick={handleCreate}
-            className="bg-primary-900 text-white hover:bg-black rounded-full px-8 h-11 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 shadow-xl"
+            className="bg-primary-900 text-white hover:bg-black rounded-full px-4 md:px-8 h-11 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 shadow-xl shrink-0"
           >
-            <Plus size={16} /> Create New
+            <Plus size={16} /> <span className="hidden sm:inline">Create New</span>
           </Button>
         </div>
       </div>

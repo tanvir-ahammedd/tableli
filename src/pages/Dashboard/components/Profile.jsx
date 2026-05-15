@@ -94,9 +94,9 @@ const Profile = () => {
   // --- Components ---
 
   const ModalOverlay = ({ title, description, children, onClose, onConfirm, confirmText, variant = "primary" }) => (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-4 animate-in fade-in duration-300">
       <div className="absolute inset-0 bg-primary-900/40 backdrop-blur-sm" onClick={onClose} />
-      <Card className="relative w-full max-w-lg bg-white p-8 rounded-[40px] shadow-2xl border-transparent animate-in zoom-in-95 duration-300">
+      <Card className="relative w-full max-w-lg bg-white p-6 md:p-8 rounded-t-[40px] md:rounded-[40px] shadow-2xl border-transparent animate-in slide-in-from-bottom md:zoom-in-95 duration-300">
         <button onClick={onClose} className="absolute top-6 right-6 p-2 hover:bg-gray-50 rounded-full transition-colors text-gray-400">
           <X size={20} />
         </button>
@@ -129,13 +129,13 @@ const Profile = () => {
   );
 
   return (
-    <div className="relative flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
+    <div className="relative flex flex-col gap-6 md:gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
       <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-serif text-primary-900 italic">Account Profile</h1>
-        <p className="text-gray-500 font-medium">Your personal details, dining preferences, and security settings.</p>
+        <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">Account Profile</h1>
+        <p className="text-gray-500 font-medium text-sm md:text-base">Your personal details, dining preferences, and security settings.</p>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
         {/* Left Col: Main Sections */}
         <div className="lg:col-span-2 flex flex-col gap-8">
           
@@ -147,17 +147,17 @@ const Profile = () => {
                 <Badge variant="success" className="bg-green-50 text-green-700 border-none font-black text-[8px] tracking-widest px-3">VERIFIED HOST</Badge>
               </div>
 
-              <div className="flex items-center gap-6">
-                <div className="relative group">
-                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-accent/20">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+                <div className="relative group shrink-0">
+                  <div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-accent/20">
                     <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200" alt="Profile" className="w-full h-full object-cover" />
                   </div>
-                  <button className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-primary-900 text-white flex items-center justify-center border-4 border-white hover:bg-black transition-colors shadow-lg">
-                    <Camera size={14} />
+                  <button className="absolute bottom-0 right-0 w-7 h-7 md:w-8 md:h-8 rounded-full bg-primary-900 text-white flex items-center justify-center border-4 border-white hover:bg-black transition-colors shadow-lg">
+                    <Camera size={12} />
                   </button>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <h4 className="text-2xl font-serif text-primary-900 italic">Tanvir Ahmed</h4>
+                  <h4 className="text-xl md:text-2xl font-serif text-primary-900 italic">Tanvir Ahmed</h4>
                   <p className="text-xs text-gray-400 font-medium">Elite Member since May 2024</p>
                 </div>
               </div>
@@ -403,9 +403,9 @@ const Profile = () => {
         </div>
       </div>
 
-      {/* Save Button at the end of the page */}
-      <div className="mt-12 flex justify-center">
-        <Button className="bg-primary-900 text-white hover:bg-black rounded-full px-16 py-6 text-sm font-black tracking-widest uppercase shadow-2xl flex items-center gap-4 group transition-all hover:scale-105">
+      {/* Save Button */}
+      <div className="mt-8 md:mt-12 flex justify-center">
+        <Button className="bg-primary-900 text-white hover:bg-black rounded-full w-full sm:w-auto px-10 md:px-16 py-5 md:py-6 text-sm font-black tracking-widest uppercase shadow-2xl flex items-center justify-center gap-4 group transition-all hover:scale-105">
           Update Profile Information
           <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
         </Button>

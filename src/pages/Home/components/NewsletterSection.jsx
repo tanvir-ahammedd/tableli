@@ -3,12 +3,12 @@ import { Button } from '../../../components/ui/Button';
 
 export default function NewsletterSection() {
   return (
-    <section className="bg-black py-24 px-6 text-center">
+    <section className="bg-black py-16 md:py-24 px-4 sm:px-6 text-center">
       <div className="max-w-3xl mx-auto">
-        <h2 className="text-4xl md:text-5xl text-white mb-6">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl text-white mb-4 md:mb-6">
           Join Tableli
         </h2>
-        <p className="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-gray-400 text-base md:text-lg lg:text-xl mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed">
           Subscribe for exclusive chef interviews, seasonal menu inspirations, and priority access to pop-up events.
         </p>
 

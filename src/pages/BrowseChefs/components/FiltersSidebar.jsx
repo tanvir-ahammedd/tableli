@@ -1,6 +1,7 @@
 import React from 'react';
+import { X } from 'lucide-react';
 
-export default function FiltersSidebar({ filters, setFilters }) {
+export default function FiltersSidebar({ filters, setFilters, isOpen, onClose }) {
   
   const toggleExperience = (exp) => {
     if (filters.experiences.includes(exp)) {
@@ -29,21 +30,18 @@ export default function FiltersSidebar({ filters, setFilters }) {
 
   const handleLocationKeyDown = (e) => {
     if (e.key === 'Enter') {
-      e.preventDefault(); // Prevent form submission if any
+      e.preventDefault();
       const currentVal = filters.location.toLowerCase();
       const matches = LOCATIONS.filter(loc => loc.toLowerCase().includes(currentVal));
-      
       if (matches.length === 1) {
         setFilters({ ...filters, location: matches[0] });
       }
-      
-      // Blur the input to hide the native datalist dropdown
       e.target.blur();
     }
   };
 
-  return (
-    <aside className="w-full lg:w-72 shrink-0 flex flex-col gap-10 lg:border-r lg:border-gray-200 lg:pr-10 lg:pb-10">
+  const filterContent = (
+    <div className="flex flex-col gap-8">
       {/* Location */}
       <div>
         <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Location</h4>
@@ -130,6 +128,45 @@ export default function FiltersSidebar({ filters, setFilters }) {
           })}
         </div>
       </div>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:flex w-72 shrink-0 flex-col gap-10 border-r border-gray-200 pr-10 pb-10">
+        {filterContent}
+      </aside>
+
+      {/* Mobile drawer overlay */}
+      {isOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 flex items-end justify-center">
+          <div 
+            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            onClick={onClose}
+          />
+          <div className="relative w-full bg-white rounded-t-3xl shadow-2xl animate-in slide-in-from-bottom duration-300 max-h-[85vh] overflow-y-auto">
+            <div className="sticky top-0 bg-white flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100">
+              <h3 className="text-lg font-bold text-primary-900">Filters</h3>
+              <button 
+                onClick={onClose}
+                className="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="p-6">
+              {filterContent}
+              <button
+                onClick={onClose}
+                className="mt-8 w-full bg-primary-900 text-white rounded-full py-4 text-sm font-bold uppercase tracking-widest"
+              >
+                Apply Filters
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

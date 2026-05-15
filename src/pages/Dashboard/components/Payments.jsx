@@ -71,13 +71,13 @@ const Payments = () => {
   };
 
   return (
-    <div className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
+    <div className="flex flex-col gap-6 md:gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
       <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-serif text-primary-900 italic">Payment Methods</h1>
-        <p className="text-gray-500 font-medium">Manage your secure payment options and billing preferences.</p>
+        <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">Payment Methods</h1>
+        <p className="text-gray-500 font-medium text-sm md:text-base">Manage your secure payment options and billing preferences.</p>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
         {/* Main Section: Card List */}
         <div className="lg:col-span-2 flex flex-col gap-6">
           <div className="flex items-center justify-between">
@@ -93,16 +93,16 @@ const Payments = () => {
           <div className="grid gap-4">
             {cards.map((card) => (
               <Card key={card.id} className="p-0 overflow-hidden border-gray-100 bg-white shadow-sm hover:shadow-md transition-shadow">
-                <div className="p-6 md:p-8 flex items-center justify-between gap-6">
-                  <div className="flex items-center gap-6">
+                <div className="p-4 sm:p-6 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div className="flex items-center gap-4 sm:gap-6">
                     <div className={cn(
-                      "w-16 h-10 rounded-lg flex items-center justify-center p-2 shadow-inner transition-colors",
+                      "w-14 h-9 sm:w-16 sm:h-10 rounded-lg flex items-center justify-center p-2 shadow-inner transition-colors shrink-0",
                       card.isPrimary ? "bg-primary-900" : "bg-gray-50"
                     )}>
-                      <img src={card.logo} alt={card.type} className={cn("h-4", card.isPrimary && "brightness-0 invert")} />
+                      <img src={card.logo} alt={card.type} className={cn("h-3 sm:h-4", card.isPrimary && "brightness-0 invert")} />
                     </div>
-                    <div className="flex flex-col gap-1">
-                      <div className="flex items-center gap-3">
+                    <div className="flex flex-col gap-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-sm font-bold text-primary-900">{card.type} ending in {card.last4}</span>
                         {card.isPrimary && (
                           <Badge className="bg-accent/10 text-accent border-none text-[8px] font-black px-2 py-0.5 tracking-widest uppercase">PRIMARY</Badge>
@@ -112,11 +112,11 @@ const Payments = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 justify-end">
                     {!card.isPrimary && (
                       <button 
                         onClick={() => handleSetPrimary(card.id)}
-                        className="p-2 hover:bg-gray-50 rounded-lg text-gray-400 hover:text-primary-900 transition-colors text-[10px] font-black uppercase tracking-widest px-4"
+                        className="p-2 hover:bg-gray-50 rounded-lg text-gray-400 hover:text-primary-900 transition-colors text-[10px] font-black uppercase tracking-widest px-3 md:px-4"
                       >
                         Set Primary
                       </button>
@@ -196,9 +196,9 @@ const Payments = () => {
 
       {/* --- ADD CARD MODAL --- */}
       {showAddModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-in fade-in duration-300">
+        <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-4 animate-in fade-in duration-300">
           <div className="absolute inset-0 bg-primary-900/60 backdrop-blur-sm" onClick={() => !isSuccess && setShowAddModal(false)} />
-          <Card className="relative w-full max-w-lg bg-white p-10 rounded-[40px] shadow-2xl border-transparent animate-in zoom-in-95 duration-300">
+          <Card className="relative w-full max-w-lg bg-white p-6 md:p-10 rounded-t-[40px] md:rounded-[40px] shadow-2xl border-transparent animate-in slide-in-from-bottom md:zoom-in-95 duration-300">
             <button onClick={() => setShowAddModal(false)} className="absolute top-8 right-8 p-2 hover:bg-gray-50 rounded-full transition-colors text-gray-400">
               <X size={20} />
             </button>

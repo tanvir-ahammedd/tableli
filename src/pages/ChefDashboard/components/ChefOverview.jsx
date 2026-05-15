@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { 
-  Users, 
-  CalendarCheck2, 
-  TrendingUp, 
+import {
+  Users,
+  CalendarCheck2,
+  TrendingUp,
   Star,
   Clock,
   MapPin,
@@ -68,12 +68,12 @@ const ChefOverview = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="flex flex-col gap-6 md:gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Header */}
       <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-serif text-primary-900 italic">Chef's Console</h1>
-        <p className="text-gray-500 font-medium">
-          {requests.length > 0 
+        <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">Chef's Console</h1>
+        <p className="text-gray-500 font-medium text-sm md:text-base">
+          {requests.length > 0
             ? `Welcome back, Chef Julian. You have ${requests.length} new requests waiting for your approval.`
             : "Welcome back, Chef Julian. Your schedule is up to date."}
         </p>
@@ -96,13 +96,13 @@ const ChefOverview = () => {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
         {/* Main Section: Requests */}
         <div className="lg:col-span-2 flex flex-col gap-6">
           <div className="flex items-center justify-between">
             <h3 className="text-xl font-bold text-primary-900 font-serif italic">Pending Requests</h3>
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               onClick={() => navigate('/chef-dashboard/bookings')}
               className="text-accent text-xs font-bold flex items-center gap-2"
             >
@@ -114,13 +114,13 @@ const ChefOverview = () => {
             {requests.length > 0 ? (
               requests.map((req) => (
                 <Card key={req.id} className="p-0 overflow-hidden border-gray-100 bg-white shadow-sm hover:shadow-md transition-all animate-in slide-in-from-right duration-300">
-                  <div className="p-6 flex items-center justify-between gap-6">
-                    <div className="flex items-center gap-6">
-                      <img src={req.image} alt={req.clientName} className="w-16 h-16 rounded-2xl object-cover border-2 border-gray-50" />
-                      <div className="flex flex-col gap-1">
-                        <h4 className="text-sm font-bold text-primary-900">{req.clientName}</h4>
+                  <div className="p-4 md:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <img src={req.image} alt={req.clientName} className="w-14 h-14 md:w-16 md:h-16 rounded-2xl object-cover border-2 border-gray-50 shrink-0" />
+                      <div className="flex flex-col gap-1 min-w-0">
+                        <h4 className="text-sm font-bold text-primary-900 truncate">{req.clientName}</h4>
                         <p className="text-xs text-gray-500 font-medium">{req.event}</p>
-                        <div className="flex items-center gap-4 mt-1">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
                           <div className="flex items-center gap-1.5 text-[10px] text-gray-400 font-bold uppercase tracking-wider">
                             <CalendarCheck2 size={12} /> {req.date}
                           </div>
@@ -131,19 +131,19 @@ const ChefOverview = () => {
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-end gap-3">
-                      <span className="text-lg font-bold text-primary-900">{req.amount}</span>
+                    <div className="flex items-center justify-between sm:flex-col sm:items-end gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-gray-50">
+                      <span className="text-base md:text-lg font-bold text-primary-900">{req.amount}</span>
                       <div className="flex items-center gap-2">
-                        <button 
+                        <button
                           onClick={() => handleAccept(req.id)}
-                          className="p-2 bg-green-50 text-green-600 hover:bg-green-600 hover:text-white rounded-xl transition-all shadow-sm" 
+                          className="p-2 bg-green-50 text-green-600 hover:bg-green-600 hover:text-white rounded-xl transition-all shadow-sm"
                           title="Accept"
                         >
                           <CheckCircle2 size={18} />
                         </button>
-                        <button 
+                        <button
                           onClick={() => handleDecline(req.id)}
-                          className="p-2 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white rounded-xl transition-all shadow-sm" 
+                          className="p-2 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white rounded-xl transition-all shadow-sm"
                           title="Decline"
                         >
                           <XCircle size={18} />
@@ -176,7 +176,7 @@ const ChefOverview = () => {
                 <span className="text-3xl font-bold text-white">$1,840.00</span>
                 <span className="text-white/60 text-xs font-medium">Scheduled for May 28, 2026</span>
               </div>
-              <Button 
+              <Button
                 onClick={() => navigate('/chef-dashboard/earnings')}
                 className="w-full bg-white/10 backdrop-blur-xl border border-white/20 text-white hover:bg-accent hover:text-black hover:border-accent rounded-2xl py-6 text-[10px] font-black tracking-[0.2em] uppercase flex items-center justify-center gap-3 transition-all duration-500 group/btn"
               >
@@ -206,7 +206,7 @@ const ChefOverview = () => {
                   <p className="text-[11px] text-gray-600 leading-relaxed italic">"Chef Julian created an unforgettable dining experience. The duck breast was cooked to perfection!"</p>
                 </div>
 
-              
+
               ))}
             </div>
           </Card>

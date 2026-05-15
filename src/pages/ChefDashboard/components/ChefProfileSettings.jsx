@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
-import { 
-  Camera, 
-  MapPin, 
-  ChefHat, 
-  Utensils, 
-  Star, 
-  ShieldCheck, 
-  AtSign, 
-  Globe, 
-  Plus, 
-  Trash2, 
-  CheckCircle2, 
+import {
+  Camera,
+  MapPin,
+  ChefHat,
+  Utensils,
+  Star,
+  ShieldCheck,
+  AtSign,
+  Globe,
+  Plus,
+  Trash2,
+  CheckCircle2,
   Image as ImageIcon,
   Upload,
   Loader2
@@ -52,7 +52,7 @@ const ChefProfileSettings = () => {
   };
 
   const handleToggleBadge = (id) => {
-    setAccreditations(accreditations.map(b => 
+    setAccreditations(accreditations.map(b =>
       b.id === id ? { ...b, checked: !b.checked } : b
     ));
   };
@@ -67,10 +67,10 @@ const ChefProfileSettings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-32 relative">
+    <div className="flex flex-col gap-6 md:gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-28 md:pb-32 relative">
       <div className="flex flex-col gap-1">
-        <h1 className="text-4xl font-serif text-primary-900 italic">Chef Profile</h1>
-        <p className="text-gray-500 font-medium">Manage your professional bio, specialties, and portfolio.</p>
+        <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">Chef Profile</h1>
+        <p className="text-gray-500 font-medium text-sm md:text-base">Manage your professional bio, specialties, and portfolio.</p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8">
@@ -84,19 +84,19 @@ const ChefProfileSettings = () => {
                   <h3 className="text-xl font-bold text-primary-900 font-serif italic">Professional Identity</h3>
                   <Badge variant="outline" className="border-gray-100 text-gray-400 text-[8px] uppercase tracking-widest font-black">Verified Chef</Badge>
                 </div>
-                
-                <div className="flex items-center gap-8">
-                  <div className="relative group">
-                    <img 
-                      src="https://images.unsplash.com/photo-1577219491135-ce39a73e4f83?auto=format&fit=crop&q=80&w=200" 
-                      className="w-32 h-32 rounded-3xl object-cover ring-4 ring-gray-50"
+
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 md:gap-8">
+                  <div className="relative group shrink-0">
+                    <img
+                      src="https://images.unsplash.com/photo-1577219491135-ce39a73e4f83?auto=format&fit=crop&q=80&w=200"
+                      className="w-24 h-24 md:w-32 md:h-32 rounded-3xl object-cover ring-4 ring-gray-50"
                     />
                     <button className="absolute inset-0 bg-black/40 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
                       <Camera size={24} />
                     </button>
                   </div>
                   <div className="flex flex-col gap-3">
-                    <h4 className="text-lg font-bold text-primary-900">Chef Julian Vasseur</h4>
+                    <h4 className="text-base md:text-lg font-bold text-primary-900">Chef Julian Vasseur</h4>
                     <p className="text-xs text-gray-500 font-medium leading-relaxed">High-quality profile images increase booking rates by up to 40%.</p>
                     <div className="flex gap-2">
                       <Button variant="outline" className="rounded-full px-6 text-[10px] font-black uppercase tracking-widest border-gray-100 h-10">Change Photo</Button>
@@ -117,7 +117,7 @@ const ChefProfileSettings = () => {
                 </div>
                 <div className="flex flex-col gap-2 md:col-span-2">
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">About & Culinary Philosophy</label>
-                  <textarea 
+                  <textarea
                     className="min-h-[150px] w-full bg-gray-50 border-transparent rounded-2xl p-6 font-medium text-sm text-gray-700 focus:ring-2 focus:ring-accent outline-none"
                     defaultValue="With over a decade of experience in Michelin-starred kitchens across Paris and Tokyo, I bring a unique blend of classical French technique and contemporary Japanese precision to every private dining experience."
                   />
@@ -129,7 +129,7 @@ const ChefProfileSettings = () => {
           <Card className="p-8 md:p-12 border-gray-100 bg-white rounded-[40px] shadow-sm">
             <div className="flex flex-col gap-8">
               <h3 className="text-xl font-bold text-primary-900 font-serif italic">Cuisine Specialties</h3>
-              
+
               <div className="flex flex-wrap gap-2">
                 {cuisines.map((c) => (
                   <Badge key={c} className="bg-primary-900 text-white border-none py-2 px-4 rounded-xl flex items-center gap-2 group">
@@ -142,14 +142,14 @@ const ChefProfileSettings = () => {
               </div>
 
               <div className="flex gap-4">
-                <Input 
+                <Input
                   value={newCuisine}
                   onChange={(e) => setNewCuisine(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAddCuisine()}
-                  placeholder="e.g. Italian, Thai, Vegan" 
-                  className="h-14 bg-gray-50 border-transparent rounded-2xl px-6 font-bold flex-1" 
+                  placeholder="e.g. Italian, Thai, Vegan"
+                  className="h-14 bg-gray-50 border-transparent rounded-2xl px-6 font-bold flex-1"
                 />
-                <Button 
+                <Button
                   onClick={handleAddCuisine}
                   className="bg-accent text-primary-900 hover:bg-accent/90 rounded-2xl px-8 font-black text-[10px] uppercase tracking-widest"
                 >
@@ -165,7 +165,7 @@ const ChefProfileSettings = () => {
                 <h3 className="text-xl font-bold text-primary-900 font-serif italic">Culinary Gallery</h3>
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{gallery.length}/10 Images</span>
               </div>
-              
+
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {gallery.map((img, index) => (
                   <div key={index} className="relative group aspect-square rounded-3xl overflow-hidden shadow-sm">
@@ -204,13 +204,13 @@ const ChefProfileSettings = () => {
               </div>
               <div className="flex flex-col gap-2">
                 <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Travel Radius</span>
-                <input 
-                  type="range" 
+                <input
+                  type="range"
                   min="0"
                   max="200"
                   value={radius}
                   onChange={(e) => setRadius(e.target.value)}
-                  className="w-full accent-accent h-1.5 bg-gray-100 rounded-lg appearance-none cursor-pointer" 
+                  className="w-full accent-accent h-1.5 bg-gray-100 rounded-lg appearance-none cursor-pointer"
                 />
                 <div className="flex justify-between text-[8px] font-bold text-gray-400 uppercase tracking-widest">
                   <span>Local Only</span>
@@ -233,20 +233,20 @@ const ChefProfileSettings = () => {
             <h4 className="text-sm font-bold text-primary-900 uppercase tracking-widest">Social & Web</h4>
             <div className="flex flex-col gap-4">
               <div className="relative">
-                <Input 
+                <Input
                   value={socials.instagram}
-                  onChange={(e) => setSocials({...socials, instagram: e.target.value})}
-                  placeholder="instagram.com/chefjulian" 
-                  className="pl-12 h-12 bg-gray-50 border-transparent rounded-xl text-xs font-bold" 
+                  onChange={(e) => setSocials({ ...socials, instagram: e.target.value })}
+                  placeholder="instagram.com/chefjulian"
+                  className="pl-12 h-12 bg-gray-50 border-transparent rounded-xl text-xs font-bold"
                 />
                 <AtSign size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
               </div>
               <div className="relative">
-                <Input 
+                <Input
                   value={socials.website}
-                  onChange={(e) => setSocials({...socials, website: e.target.value})}
-                  placeholder="www.chefjulian.com" 
-                  className="pl-12 h-12 bg-gray-50 border-transparent rounded-xl text-xs font-bold" 
+                  onChange={(e) => setSocials({ ...socials, website: e.target.value })}
+                  placeholder="www.chefjulian.com"
+                  className="pl-12 h-12 bg-gray-50 border-transparent rounded-xl text-xs font-bold"
                 />
                 <Globe size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
               </div>
@@ -257,11 +257,11 @@ const ChefProfileSettings = () => {
       </div>
 
       {/* Fixed Footer Update Button */}
-      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40">
-        <Button 
+      <div className="fixed bottom-0 left-0 right-0 md:bottom-8 md:left-1/2 md:-translate-x-1/2 z-40 px-4 md:px-0 pb-safe">
+        <Button
           onClick={handleSaveProfile}
           disabled={isSaving}
-          className={`${saveSuccess ? 'bg-green-600' : 'bg-primary-900'} text-white hover:bg-black rounded-full px-12 py-7 text-xs font-black uppercase tracking-[0.2em] shadow-2xl flex items-center gap-4 transition-all hover:scale-105 active:scale-95 group min-w-[320px]`}
+          className={`${saveSuccess ? 'bg-green-600' : 'bg-primary-900'} text-white hover:bg-black rounded-none md:rounded-full w-full md:w-auto px-8 md:px-12 py-5 md:py-7 text-xs font-black uppercase tracking-[0.2em] shadow-2xl flex items-center justify-center gap-4 transition-all hover:scale-105 active:scale-95 group mb-0`}
         >
           {isSaving ? 'Updating Profile...' : saveSuccess ? 'Profile Updated Successfully' : 'Update Professional Profile'}
           <div className={`w-8 h-8 rounded-full ${saveSuccess ? 'bg-white text-green-600' : 'bg-accent text-primary-900'} flex items-center justify-center group-hover:rotate-12 transition-transform shadow-lg`}>

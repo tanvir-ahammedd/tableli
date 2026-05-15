@@ -94,34 +94,34 @@ const ChefBookings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="flex flex-col gap-6 md:gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-4xl font-serif text-primary-900 italic">Bookings</h1>
-          <p className="text-gray-500 font-medium">Manage your schedule and client experiences.</p>
+          <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">Bookings</h1>
+          <p className="text-gray-500 font-medium text-sm md:text-base">Manage your schedule and client experiences.</p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="relative">
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="relative flex-1 min-w-[160px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
             <Input 
               placeholder="Search clients..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 h-11 w-64 bg-white border-gray-100 rounded-xl focus:ring-accent focus:border-accent" 
+              className="pl-10 h-11 w-full bg-white border-gray-100 rounded-xl focus:ring-accent focus:border-accent" 
             />
           </div>
-          <Button variant="outline" className="h-11 rounded-xl border-gray-100 flex items-center gap-2">
-            <Filter size={16} /> Filter
+          <Button variant="outline" className="h-11 rounded-xl border-gray-100 flex items-center gap-2 shrink-0">
+            <Filter size={16} /> <span className="hidden sm:inline">Filter</span>
           </Button>
         </div>
       </div>
 
-      <div className="flex border-b border-gray-100">
+      <div className="flex border-b border-gray-100 overflow-x-auto">
         {['upcoming', 'past', 'cancelled'].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-8 py-4 text-xs font-black uppercase tracking-widest transition-all relative ${
+            className={`px-4 md:px-8 py-3 md:py-4 text-[10px] font-black uppercase tracking-widest transition-all relative whitespace-nowrap ${
               activeTab === tab ? 'text-primary-900' : 'text-gray-400 hover:text-gray-600'
             }`}
           >

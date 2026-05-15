@@ -52,10 +52,10 @@ const SavedChefs = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="flex flex-col gap-6 md:gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-serif text-primary-900 italic">Saved Chefs</h1>
-        <p className="text-gray-500 font-medium">Your curated collection of elite culinary talent.</p>
+        <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">Saved Chefs</h1>
+        <p className="text-gray-500 font-medium text-sm md:text-base">Your curated collection of elite culinary talent.</p>
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -127,7 +127,7 @@ const SavedChefs = () => {
         {/* Placeholder for adding more */}
         <button 
           onClick={() => navigate('/browse-chefs')}
-          className="flex flex-col items-center justify-center p-12 rounded-[32px] border-2 border-dashed border-gray-100 bg-gray-50/30 hover:bg-gray-50 hover:border-accent transition-all group gap-4 min-h-[450px]"
+          className="flex flex-col items-center justify-center p-8 md:p-12 rounded-[32px] border-2 border-dashed border-gray-100 bg-gray-50/30 hover:bg-gray-50 hover:border-accent transition-all group gap-4 min-h-[280px] md:min-h-[450px]"
         >
           <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-gray-300 group-hover:text-accent group-hover:scale-110 transition-all shadow-sm">
             <ChefHat size={32} />

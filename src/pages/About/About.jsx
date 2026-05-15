@@ -33,8 +33,8 @@ export default function About() {
       </section>
 
       {/* 2. Journey Section */}
-      <section className="w-full max-w-7xl mx-auto px-6 py-20 md:py-32">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-24 items-center">
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-32">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-12 lg:gap-24 items-center">
           <div className="flex flex-col gap-6 md:pr-8">
             <h2 className="text-3xl md:text-5xl font-serif font-medium leading-tight">
               A Journey Through<br />Taste and Time
@@ -96,7 +96,7 @@ export default function About() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 w-full">
           {/* Provenance */}
           <div className="flex flex-col items-center text-center gap-6 group">
             <div className="w-full aspect-square rounded-[2rem] overflow-hidden relative mb-2">

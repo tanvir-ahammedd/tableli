@@ -12,6 +12,7 @@ export default function BrowseChefs() {
     maxPrice: 1000,
     experiences: []
   });
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filteredChefs = chefsData.filter(chef => {
     // Location Filter
@@ -45,19 +46,35 @@ export default function BrowseChefs() {
   });
 
   return (
-    <div className="pt-32 pb-24 max-w-7xl mx-auto px-6 min-h-screen">
+    <div className="pt-24 md:pt-32 pb-16 md:pb-24 max-w-7xl mx-auto px-4 sm:px-6 min-h-screen">
       
       {/* Page Header */}
-      <div className="mb-16">
-        <h1 className="text-5xl md:text-6xl font-serif mb-4 text-primary-900 leading-tight">The Culinary Collection</h1>
-        <p className="text-gray-500 max-w-2xl text-lg">
+      <div className="mb-8 md:mb-16">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif mb-3 md:mb-4 text-primary-900 leading-tight">The Culinary Collection</h1>
+        <p className="text-gray-500 max-w-2xl text-base md:text-lg">
           Exquisite private dining experiences curated by world-renowned chefs, brought directly to your table.
         </p>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
+      {/* Mobile: Filter toggle button */}
+      <div className="lg:hidden mb-4">
+        <button
+          onClick={() => setFiltersOpen(true)}
+          className="flex items-center gap-2 px-5 py-2.5 border border-gray-300 rounded-full text-sm font-semibold text-primary-900 hover:border-primary-900 transition-colors"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          Filters {(filters.cuisines.length + filters.experiences.length) > 0 && `(${filters.cuisines.length + filters.experiences.length})`}
+        </button>
+      </div>
+
+      <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 xl:gap-16">
         {/* Sidebar */}
-        <FiltersSidebar filters={filters} setFilters={setFilters} />
+        <FiltersSidebar
+          filters={filters}
+          setFilters={setFilters}
+          isOpen={filtersOpen}
+          onClose={() => setFiltersOpen(false)}
+        />
 
         {/* Main Content Area */}
         <div className="flex-1">

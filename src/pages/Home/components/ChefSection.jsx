@@ -8,14 +8,14 @@ export default function ChefSection() {
   const displayChefs = chefsData.slice(0, 3);
 
   return (
-    <section id="chefs" className="py-24 max-w-7xl mx-auto px-6">
-      <div className="flex justify-between items-end mb-12">
+    <section id="chefs" className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-8 md:mb-12">
         <div>
-          <h2 className="text-4xl font-serif mb-4 text-primary-900">Elite Culinary Masters</h2>
-          <p className="text-gray-500">Discover top-tier chefs ready to create magic in your kitchen.</p>
+          <h2 className="text-3xl md:text-4xl font-serif mb-3 md:mb-4 text-primary-900">Elite Culinary Masters</h2>
+          <p className="text-gray-500 text-sm md:text-base">Discover top-tier chefs ready to create magic in your kitchen.</p>
         </div>
-        <Link to="/browse-chefs" className="hidden sm:inline-block">
-          <Button variant="outline" className="rounded-full w-full">View all Chefs</Button>
+        <Link to="/browse-chefs" className="hidden sm:inline-block shrink-0">
+          <Button variant="outline" className="rounded-full">View all Chefs</Button>
         </Link>
       </div>
 

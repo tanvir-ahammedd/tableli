@@ -62,11 +62,11 @@ const MyBookings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="flex flex-col gap-6 md:gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="text-4xl font-serif text-primary-900 italic">My Bookings</h1>
-          <p className="text-gray-500 font-medium">Manage your upcoming and past culinary experiences.</p>
+          <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">My Bookings</h1>
+          <p className="text-gray-500 font-medium text-sm md:text-base">Manage your upcoming and past culinary experiences.</p>
         </div>
 
         <div className="flex items-center p-1 bg-gray-100 rounded-2xl w-fit">
@@ -75,7 +75,7 @@ const MyBookings = () => {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={cn(
-                "px-8 py-2.5 rounded-xl text-xs font-bold transition-all uppercase tracking-widest",
+                "px-5 md:px-8 py-2 md:py-2.5 rounded-xl text-xs font-bold transition-all uppercase tracking-widest",
                 activeTab === tab 
                   ? "bg-white text-primary-900 shadow-sm" 
                   : "text-gray-400 hover:text-gray-600"
@@ -108,12 +108,12 @@ const MyBookings = () => {
         {bookings[activeTab].length > 0 ? (
           bookings[activeTab].map((booking) => (
             <Card key={booking.id} className="p-0 border-transparent shadow-sm hover:shadow-md transition-all overflow-hidden bg-white">
-              <div className="flex flex-col md:flex-row">
-                <div className="md:w-48 h-48 md:h-auto overflow-hidden">
+              <div className="flex flex-col sm:flex-row">
+                <div className="sm:w-48 h-44 sm:h-auto overflow-hidden shrink-0">
                   <img src={booking.image} alt={booking.chef} className="w-full h-full object-cover" />
                 </div>
-                <div className="flex-1 p-6 flex flex-col md:flex-row md:items-center gap-8">
-                  <div className="flex-1 flex flex-col gap-4">
+                <div className="flex-1 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+                  <div className="flex-1 flex flex-col gap-3 md:gap-4">
                     <div className="flex items-start justify-between">
                       <div className="flex flex-col gap-1">
                         <span className="text-[10px] font-bold text-gray-400 tracking-widest uppercase">{booking.id}</span>

@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  CalendarDays, 
-  UtensilsCrossed, 
-  Wallet, 
+import {
+  LayoutDashboard,
+  CalendarDays,
+  UtensilsCrossed,
+  Wallet,
   UserCircle,
   MessageSquare,
   LogOut,
@@ -30,7 +30,7 @@ export const ChefSidebar = () => {
   };
 
   return (
-    <aside className="w-64 flex flex-col bg-white border-r border-gray-100 min-h-[calc(100vh-80px)] sticky top-20">
+    <aside className="w-64 hidden md:flex flex-col bg-white border-r border-gray-100 min-h-[calc(100vh-80px)] sticky top-20">
       <div className="flex-1 py-8 px-4 flex flex-col gap-2">
         <div className="px-4 mb-6">
           <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Chef Console</span>
@@ -45,8 +45,8 @@ export const ChefSidebar = () => {
               to={item.path}
               className={cn(
                 "flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all group",
-                isActive 
-                  ? "bg-primary-900 text-white shadow-lg" 
+                isActive
+                  ? "bg-primary-900 text-white shadow-lg"
                   : "text-gray-500 hover:bg-gray-50 hover:text-primary-900"
               )}
             >
@@ -61,7 +61,7 @@ export const ChefSidebar = () => {
       </div>
 
       <div className="p-4 border-t border-gray-50">
-        <button 
+        <button
           onClick={handleLogout}
           className="w-full flex items-center gap-3 px-4 py-3.5 text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all rounded-2xl group"
         >

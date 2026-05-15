@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { 
-  Wallet, 
-  TrendingUp, 
-  Download, 
-  Calendar, 
-  ArrowUpRight, 
-  DollarSign, 
-  PieChart, 
+import {
+  Wallet,
+  TrendingUp,
+  Download,
+  Calendar,
+  ArrowUpRight,
+  DollarSign,
+  PieChart,
   ShieldCheck,
   Check,
   Loader2,
@@ -72,12 +72,12 @@ const ChefEarnings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700 relative">
+    <div className="flex flex-col gap-6 md:gap-10 animate-in fade-in slide-in-from-bottom-4 duration-700 relative">
       {/* Payout Method Modal */}
       {showPayoutModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+        <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-6">
           <div className="absolute inset-0 bg-primary-900/60 backdrop-blur-md animate-in fade-in duration-500" onClick={() => { setShowPayoutModal(false); setIsAddingMethod(false); }} />
-          <Card className="relative w-full max-w-lg bg-white p-10 rounded-[40px] shadow-2xl animate-in zoom-in-95 duration-300">
+          <Card className="relative w-full max-w-lg bg-white p-6 md:p-10 rounded-t-[40px] md:rounded-[40px] shadow-2xl animate-in slide-in-from-bottom md:zoom-in-95 duration-300">
             <div className="flex flex-col gap-8">
               <div className="flex items-center justify-between">
                 <div className="flex flex-col gap-1">
@@ -88,8 +88,8 @@ const ChefEarnings = () => {
                     {isAddingMethod ? 'Enter your financial details securely.' : 'Manage how you receive your earnings.'}
                   </p>
                 </div>
-                <button 
-                  onClick={() => { setShowPayoutModal(false); setIsAddingMethod(false); }} 
+                <button
+                  onClick={() => { setShowPayoutModal(false); setIsAddingMethod(false); }}
                   className="p-2 hover:bg-gray-50 rounded-full text-gray-400 transition-colors"
                 >
                   <X size={24} />
@@ -99,7 +99,7 @@ const ChefEarnings = () => {
               {!isAddingMethod ? (
                 <div className="flex flex-col gap-4">
                   {payoutMethods.map((method) => (
-                    <div 
+                    <div
                       key={method.id}
                       className={`relative p-6 rounded-3xl flex items-center justify-between group transition-all ${method.isPrimary ? 'bg-primary-900 text-white shadow-xl' : 'border border-gray-100 bg-white text-primary-900 hover:border-accent/30'}`}
                     >
@@ -120,7 +120,7 @@ const ChefEarnings = () => {
                         {method.isPrimary ? (
                           <Badge className="bg-accent text-primary-900 font-black px-2 py-0.5 text-[8px] uppercase">Primary</Badge>
                         ) : (
-                          <button 
+                          <button
                             onClick={(e) => { e.stopPropagation(); handleDeleteMethod(method.id); }}
                             className="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:bg-red-500 hover:text-white"
                           >
@@ -131,7 +131,7 @@ const ChefEarnings = () => {
                     </div>
                   ))}
 
-                  <button 
+                  <button
                     onClick={() => setIsAddingMethod(true)}
                     className="p-6 border-2 border-dashed border-gray-100 rounded-3xl flex items-center justify-center gap-2 text-gray-400 hover:border-accent hover:text-accent hover:bg-accent/5 transition-all group"
                   >
@@ -142,13 +142,13 @@ const ChefEarnings = () => {
               ) : (
                 <div className="flex flex-col gap-6 animate-in slide-in-from-right-4 duration-300">
                   <div className="flex p-1 bg-gray-50 rounded-2xl">
-                    <button 
+                    <button
                       onClick={() => setNewMethodType('bank')}
                       className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all ${newMethodType === 'bank' ? 'bg-white text-primary-900 shadow-sm' : 'text-gray-400'}`}
                     >
                       Bank Account
                     </button>
-                    <button 
+                    <button
                       onClick={() => setNewMethodType('card')}
                       className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all ${newMethodType === 'card' ? 'bg-white text-primary-900 shadow-sm' : 'text-gray-400'}`}
                     >
@@ -182,15 +182,15 @@ const ChefEarnings = () => {
         </div>
       )}
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-4xl font-serif text-primary-900 italic">Earnings & Analytics</h1>
-          <p className="text-gray-500 font-medium">Track your financial performance and withdrawal status.</p>
+          <h1 className="text-2xl md:text-4xl font-serif text-primary-900 italic">Earnings & Analytics</h1>
+          <p className="text-gray-500 font-medium text-sm md:text-base">Track your financial performance and withdrawal status.</p>
         </div>
-        <Button 
+        <Button
           onClick={handleExport}
           disabled={isExporting || exportSuccess}
-          className={`${exportSuccess ? 'bg-green-600' : 'bg-primary-900'} text-white hover:opacity-90 rounded-full px-8 py-6 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 shadow-xl transition-all disabled:opacity-80 min-w-[240px] h-14`}
+          className={`${exportSuccess ? 'bg-green-600' : 'bg-primary-900'} text-white hover:opacity-90 rounded-full px-6 md:px-8 py-4 md:py-6 text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl transition-all disabled:opacity-80 w-full md:w-auto h-12 md:h-14`}
         >
           {isExporting ? (
             <Loader2 size={16} className="animate-spin" />
@@ -203,13 +203,13 @@ const ChefEarnings = () => {
         </Button>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 p-10 !bg-primary-900 !text-white border-none rounded-[40px] shadow-2xl relative overflow-hidden">
-          <div className="relative z-10 flex flex-col gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+        <Card className="lg:col-span-2 p-6 md:p-10 !bg-primary-900 !text-white border-none rounded-[32px] md:rounded-[40px] shadow-2xl relative overflow-hidden">
+          <div className="relative z-10 flex flex-col gap-6 md:gap-10">
             <div className="flex items-center justify-between">
               <div className="flex flex-col gap-2">
                 <span className="text-accent text-xs font-black uppercase tracking-widest">Available Balance</span>
-                <h2 className="text-5xl font-bold !text-white">$3,420.50</h2>
+                <h2 className="text-3xl md:text-5xl font-bold !text-white">$3,420.50</h2>
               </div>
               <div className="w-16 h-16 rounded-[24px] bg-white/10 flex items-center justify-center backdrop-blur-md">
                 <Wallet size={32} className="text-accent" />
@@ -237,8 +237,8 @@ const ChefEarnings = () => {
             </div>
 
             <div className="flex gap-4">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 onClick={() => setShowPayoutModal(true)}
                 className="w-full border-white/20 !text-white hover:bg-white/10 rounded-full py-5 text-[10px] font-black uppercase tracking-widest"
               >
@@ -286,8 +286,29 @@ const ChefEarnings = () => {
       </div>
 
       <div className="flex flex-col gap-6">
-        <h3 className="text-xl font-bold text-primary-900 font-serif italic">Transaction History</h3>
-        <div className="bg-white border border-gray-100 rounded-[32px] overflow-hidden shadow-sm">
+        <h3 className="text-lg md:text-xl font-bold text-primary-900 font-serif italic">Transaction History</h3>
+
+        {/* Mobile: Card view */}
+        <div className="md:hidden flex flex-col gap-3">
+          {transactions.map((t) => (
+            <div key={t.id} className="bg-white border border-gray-100 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <span className="text-sm font-bold text-primary-900">{t.type}</span>
+                <span className="text-[10px] text-gray-400 font-medium uppercase tracking-widest truncate">{t.client}</span>
+                <span className="text-[10px] text-gray-400 font-bold mt-0.5">{t.date}</span>
+              </div>
+              <div className="flex flex-col items-end gap-1 shrink-0">
+                <span className={`text-sm font-bold ${t.amount.startsWith('+') ? 'text-green-600' : 'text-red-500'}`}>{t.amount}</span>
+                <Badge variant={t.status === 'Completed' ? 'success' : 'warning'} className="text-[8px] font-black uppercase px-2 py-0.5 tracking-widest border-none">
+                  {t.status}
+                </Badge>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop: Table view */}
+        <div className="hidden md:block bg-white border border-gray-100 rounded-[32px] overflow-hidden shadow-sm">
           <table className="w-full text-left">
             <thead className="bg-gray-50/50 border-b border-gray-50">
               <tr>

@@ -3,12 +3,12 @@ import { Award, Clock, Leaf } from 'lucide-react';
 
 export default function FeaturesSection() {
   return (
-    <section className="bg-[#0A0A0A] text-white py-24">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <section className="bg-[#0A0A0A] text-white py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center">
           
           <div className="order-2 lg:order-1">
-            <h2 className="text-4xl md:text-5xl font-serif mb-12 leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-8 md:mb-12 leading-tight">
               The Standards of Global Gastronomy. In Your Home
             </h2>
             
