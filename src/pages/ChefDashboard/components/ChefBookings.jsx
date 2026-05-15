@@ -203,9 +203,6 @@ const ChefBookings = () => {
                     </div>
                   ) : (
                     <div className="flex items-center gap-2">
-                      <Button variant="outline" className="h-12 w-12 p-0 rounded-xl border-gray-100 hover:bg-gray-50 transition-colors">
-                        <MessageSquare size={18} />
-                      </Button>
                       <Button className="h-12 bg-primary-900 text-white hover:bg-black rounded-xl px-6 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 group">
                         View Details <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                       </Button>
