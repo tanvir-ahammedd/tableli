@@ -27,7 +27,7 @@ export default function About() {
             the Private Table.
           </h1>
           <p className="text-base md:text-lg text-gray-200 mt-2 max-w-xl leading-relaxed">
-            Epicurean was born from a singular vision: to bridge the gap between world-class culinary artistry and the intimacy of the home.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
           </p>
         </div>
       </section>
@@ -41,10 +41,10 @@ export default function About() {
             </h2>
             <div className="text-gray-600 flex flex-col gap-6 leading-relaxed">
               <p>
-                Tableli began in 2024 out of a desire to redefine the private dining experience. We saw a growing demand for intimate, personalized dining in a world where restaurant experiences often feel rushed or impersonal.
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
               </p>
               <p>
-                Today, we are proud to offer a platform that connects culinary talent with those who appreciate the fine art of dining in the comfort of their own homes.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
               </p>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function About() {
               </div>
               <h3 className="text-3xl font-serif font-medium">Our Mission</h3>
               <p className="text-gray-600 leading-relaxed text-lg">
-                To elevate the everyday, transforming a meal into a memorable event of quality, elegance, and extraordinary culinary artistry.
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
               </p>
             </div>
 
@@ -80,7 +80,7 @@ export default function About() {
               </div>
               <h3 className="text-3xl font-serif font-medium">Our Vision</h3>
               <p className="text-gray-300 leading-relaxed text-lg">
-                To be the premier platform connecting discerning food lovers with the most talented private chefs for the ultimate dining experience.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
               </p>
             </div>
           </div>
@@ -90,9 +90,9 @@ export default function About() {
       {/* 4. Philosophy Section */}
       <section className="w-full max-w-7xl mx-auto px-6 py-20 md:py-32 flex flex-col items-center">
         <div className="text-center max-w-3xl mb-16 md:mb-24 flex flex-col gap-6">
-          <h2 className="text-3xl md:text-5xl font-serif font-medium">The Philosophy of Bespoke</h2>
+          <h2 className="text-3xl md:text-5xl font-serif font-medium">Our Philosophy</h2>
           <p className="text-gray-600 leading-relaxed text-lg">
-            We believe that true luxury is found in the details. From the selection of the finest ingredients to the seamless execution of a flawlessly served meal.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
           </p>
         </div>
 
@@ -103,9 +103,9 @@ export default function About() {
               <img src="/ab_2.png" alt="Fresh ingredients" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex flex-col gap-3 px-4">
-              <h4 className="text-xl font-medium">Provenance</h4>
+              <h4 className="text-xl font-medium">Section One</h4>
               <p className="text-gray-600 leading-relaxed">
-                Sourcing the finest produce from local farms and artisanal producers.
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.
               </p>
             </div>
           </div>
@@ -116,9 +116,9 @@ export default function About() {
               <img src="/ab_3.png" alt="Plated dish" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex flex-col gap-3 px-4">
-              <h4 className="text-xl font-medium">Curation</h4>
+              <h4 className="text-xl font-medium">Section Two</h4>
               <p className="text-gray-600 leading-relaxed">
-                Personalized menus tailored to your exact tastes, dietary needs, and the occasion.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
               </p>
             </div>
           </div>
@@ -129,9 +129,9 @@ export default function About() {
               <img src="/ab_4.png" alt="Pouring wine" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex flex-col gap-3 px-4">
-              <h4 className="text-xl font-medium">Hospitality</h4>
+              <h4 className="text-xl font-medium">Section Three</h4>
               <p className="text-gray-600 leading-relaxed">
-                An unobtrusive and refined service that anticipates and caters to every desire.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
               </p>
             </div>
           </div>
@@ -143,10 +143,10 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-8">
             <h2 className="text-3xl md:text-5xl font-serif font-medium max-w-xl leading-tight">
-              The Unrivaled Benefits of the<br className="hidden md:block" />Private Table
+              Platform Benefits
             </h2>
             <p className="text-gray-400 max-w-sm text-sm leading-relaxed mb-2 md:mb-4">
-              Discover the unmatched advantages of choosing a personalized dining experience over traditional dining.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
             </p>
           </div>
 
@@ -154,9 +154,9 @@ export default function About() {
             <div className="border border-white/10 rounded-3xl p-8 lg:p-10 flex flex-col gap-6 bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
               <Lock className="w-8 h-8 text-[#D4AF37]" strokeWidth={1.5} />
               <div className="flex flex-col gap-3">
-                <h4 className="font-medium text-lg">Total Privacy</h4>
+                <h4 className="font-medium text-lg">Benefit One</h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Enjoy intimate conversations without the distractions of a public restaurant.
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
                 </p>
               </div>
             </div>
@@ -164,9 +164,9 @@ export default function About() {
             <div className="border border-white/10 rounded-3xl p-8 lg:p-10 flex flex-col gap-6 bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
               <SlidersHorizontal className="w-8 h-8 text-[#D4AF37]" strokeWidth={1.5} />
               <div className="flex flex-col gap-3">
-                <h4 className="font-medium text-lg">Pure Customization</h4>
+                <h4 className="font-medium text-lg">Benefit Two</h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Menus designed around your exact dietary needs, preferences, and tastes.
+                  Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 </p>
               </div>
             </div>
@@ -174,9 +174,9 @@ export default function About() {
             <div className="border border-white/10 rounded-3xl p-8 lg:p-10 flex flex-col gap-6 bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
               <ChefHat className="w-8 h-8 text-[#D4AF37]" strokeWidth={1.5} />
               <div className="flex flex-col gap-3">
-                <h4 className="font-medium text-lg">Culinary Insight</h4>
+                <h4 className="font-medium text-lg">Benefit Three</h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Interact directly with the chef to learn techniques, origins, and pairings.
+                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
                 </p>
               </div>
             </div>
@@ -184,9 +184,9 @@ export default function About() {
             <div className="border border-white/10 rounded-3xl p-8 lg:p-10 flex flex-col gap-6 bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
               <Home className="w-8 h-8 text-[#D4AF37]" strokeWidth={1.5} />
               <div className="flex flex-col gap-3">
-                <h4 className="font-medium text-lg">Home Comfort</h4>
+                <h4 className="font-medium text-lg">Benefit Four</h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Relax in a familiar space directly after dinner without a commute home.
+                  Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                 </p>
               </div>
             </div>
@@ -206,10 +206,10 @@ export default function About() {
 
           <div className="relative z-20 flex flex-col items-center gap-8 max-w-2xl">
             <h2 className="text-3xl md:text-5xl font-serif font-medium text-white leading-tight">
-              Begin Your Culinary<br />Journey.
+              Join Our Platform
             </h2>
             <p className="text-gray-300 text-lg">
-              Ready to experience Tableli? Browse our chefs or apply as a chef today.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
             </p>
             <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto">
               <Link to="/browse-chefs" className="w-full sm:w-auto">

@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Calendar, Users, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '../../../components/ui/Button';
 
 export default function HeroSection() {
@@ -67,10 +68,12 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <Button variant="primary" className="w-full md:w-auto h-12 md:h-14 px-6 md:px-8 rounded-xl shrink-0 gap-2 font-semibold">
-            <Search size={18} />
-            Find a Chef
-          </Button>
+          <Link to="/browse-chefs" className="block w-full md:w-auto">
+            <Button variant="primary" className="w-full h-12 md:h-14 px-6 md:px-8 rounded-xl shrink-0 gap-2 font-semibold">
+              <Search size={18} />
+              Find a Chef
+            </Button>
+          </Link>
           
         </div>
       </div>
