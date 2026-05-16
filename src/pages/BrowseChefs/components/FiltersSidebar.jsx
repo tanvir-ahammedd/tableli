@@ -3,13 +3,6 @@ import { X } from 'lucide-react';
 
 export default function FiltersSidebar({ filters, setFilters, isOpen, onClose }) {
   
-  const toggleExperience = (exp) => {
-    if (filters.experiences.includes(exp)) {
-      setFilters({ ...filters, experiences: filters.experiences.filter(e => e !== exp) });
-    } else {
-      setFilters({ ...filters, experiences: [...filters.experiences, exp] });
-    }
-  };
 
   const toggleCuisine = (cuisine) => {
     if (filters.cuisines.includes(cuisine)) {
@@ -65,7 +58,7 @@ export default function FiltersSidebar({ filters, setFilters, isOpen, onClose })
       <div>
         <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Cuisine</h4>
         <div className="flex flex-col gap-3">
-          {['French', 'Japanese', 'Italian', 'Spanish'].map((cuisine) => (
+          {['French ', 'Japanese', 'Italian', 'Spanish'].map((cuisine) => (
             <label key={cuisine} className="flex items-center gap-3 cursor-pointer group">
               <input 
                 type="checkbox" 
@@ -106,28 +99,6 @@ export default function FiltersSidebar({ filters, setFilters, isOpen, onClose })
         />
       </div>
 
-      {/* Experience */}
-      <div>
-        <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Experience</h4>
-        <div className="flex flex-wrap gap-2">
-          {['5-10 Years', '10+ Years', '15+ Years', 'Michelin Star'].map((exp) => {
-            const isActive = filters.experiences.includes(exp);
-            return (
-              <button 
-                key={exp} 
-                onClick={() => toggleExperience(exp)}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                  isActive 
-                    ? 'bg-primary-900 text-white border-primary-900' 
-                    : 'bg-transparent text-primary-900 border-gray-300 hover:border-primary-900'
-                }`}
-              >
-                {exp}
-              </button>
-            );
-          })}
-        </div>
-      </div>
     </div>
   );
 

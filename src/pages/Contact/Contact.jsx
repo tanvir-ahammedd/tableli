@@ -146,13 +146,13 @@ export default function Contact() {
 
           {/* Direct Assistance (Right) */}
           <div className="col-span-1 lg:col-span-4 bg-[#F5F5F0] rounded-3xl p-8 md:p-10 flex flex-col items-center gap-6 shadow-sm">
-            <div className="w-24 h-24 rounded-full overflow-hidden shrink-0 shadow-lg border border-white/50">
+            {/* <div className="w-24 h-24 rounded-full overflow-hidden shrink-0 shadow-lg border border-white/50">
               <img 
                 src="/cnt_2.png" 
                 alt="Concierge Avatar" 
                 className="w-full h-full object-cover object-top"
               />
-            </div>
+            </div> */}
             <div className="flex flex-col items-center sm:items-start lg:items-center xl:items-start text-center sm:text-left lg:text-center xl:text-left">
               <h3 className="text-xl font-bold text-gray-900 mb-1">Direct Assistance</h3>
               <p className="text-sm text-gray-600 italic mb-4">
@@ -176,7 +176,7 @@ export default function Contact() {
       </section>
 
       {/* 3. Bottom Banner Image */}
-      <section className="w-full max-w-7xl mx-auto px-6 pb-20 md:pb-32">
+      {/* <section className="w-full max-w-7xl mx-auto px-6 pb-20 md:pb-32">
         <div className="relative w-full rounded-3xl overflow-hidden aspect-[4/3] md:aspect-video lg:aspect-[2/1] lg:min-h-[500px]">
           <img 
             src="/cnt_1.png" 
@@ -194,7 +194,7 @@ export default function Contact() {
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
 
     </div>
   );

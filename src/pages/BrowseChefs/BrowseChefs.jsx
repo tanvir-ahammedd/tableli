@@ -9,8 +9,7 @@ export default function BrowseChefs() {
   const [filters, setFilters] = useState({
     location: 'New York City, NY',
     cuisines: [],
-    maxPrice: 1000,
-    experiences: []
+    maxPrice: 1000
   });
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -30,17 +29,6 @@ export default function BrowseChefs() {
       if (!hasCuisine) return false;
     }
 
-    // Experience Filter (simple keyword match for mock data)
-    if (filters.experiences.length > 0) {
-      const hasExp = filters.experiences.some(exp => {
-        if (exp === 'Michelin Star') return chef.badges.includes('Michelin Star');
-        if (exp === '15+ Years') return chef.specialty.includes('15') || chef.specialty.includes('20');
-        if (exp === '10+ Years') return chef.specialty.includes('10') || chef.specialty.includes('12') || chef.specialty.includes('15') || chef.specialty.includes('20');
-        if (exp === '5-10 Years') return chef.specialty.includes('8') || chef.specialty.includes('5');
-        return false;
-      });
-      if (!hasExp) return false;
-    }
 
     return true;
   });
@@ -63,7 +51,7 @@ export default function BrowseChefs() {
           className="flex items-center gap-2 px-5 py-2.5 border border-gray-300 rounded-full text-sm font-semibold text-primary-900 hover:border-primary-900 transition-colors"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-          Filters {(filters.cuisines.length + filters.experiences.length) > 0 && `(${filters.cuisines.length + filters.experiences.length})`}
+          Filters {filters.cuisines.length > 0 && `(${filters.cuisines.length})`}
         </button>
       </div>
 
