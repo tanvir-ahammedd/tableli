@@ -14,6 +14,7 @@ import { Register } from './pages/Auth/Register';
 import { ChefOnboarding } from './pages/ChefOnboarding/ChefOnboarding';
 import ChefDashboard from './pages/ChefDashboard/ChefDashboard';
 import Dashboard from './pages/Dashboard/Dashboard';
+import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import ScrollToTop from './components/layout/ScrollToTop';
 import HelpCenter from './pages/Support/HelpCenter';
 import { Terms, Privacy } from './pages/Support/Legal';
@@ -47,6 +48,7 @@ function App() {
             <Route path="/careers" element={<Careers />} />
             <Route path="/dashboard/*" element={<Dashboard />} />
             <Route path="/chef-dashboard/*" element={<ChefDashboard />} />
+            <Route path="/admin/*" element={<AdminDashboard />} />
           </Routes>
         </main>
         <Footer />

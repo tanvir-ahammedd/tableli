@@ -100,7 +100,14 @@ export default function Header() {
             {isLoggedIn ? (
               <div className="flex items-center gap-2 bg-gray-50 p-1.5 rounded-full border border-gray-100">
                 <Link 
-                  to={JSON.parse(localStorage.getItem('user') || '{}').role === 'chef' ? "/chef-dashboard" : "/dashboard"} 
+                  to={
+                    (() => {
+                      const role = JSON.parse(localStorage.getItem('user') || '{}').role;
+                      if (role === 'admin') return "/admin";
+                      if (role === 'chef') return "/chef-dashboard";
+                      return "/dashboard";
+                    })()
+                  } 
                   className="flex items-center gap-2 text-sm font-bold text-primary-900 hover:bg-white transition-all px-4 py-2 rounded-full"
                 >
                   <User size={16} className="text-accent" />
@@ -184,7 +191,14 @@ export default function Header() {
               {isLoggedIn ? (
                 <>
                   <Link
-                    to={JSON.parse(localStorage.getItem('user') || '{}').role === 'chef' ? "/chef-dashboard" : "/dashboard"}
+                    to={
+                      (() => {
+                        const role = JSON.parse(localStorage.getItem('user') || '{}').role;
+                        if (role === 'admin') return "/admin";
+                        if (role === 'chef') return "/chef-dashboard";
+                        return "/dashboard";
+                      })()
+                    }
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center justify-center gap-3 text-sm font-bold text-primary-900 bg-gray-50 hover:bg-primary-50 transition-all duration-200 py-4 px-4 rounded-2xl w-full"
                   >
