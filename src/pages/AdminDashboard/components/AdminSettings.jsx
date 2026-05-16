@@ -4,12 +4,11 @@ import {
   Globe, 
   Percent, 
   Bell, 
-  Shield, 
   Save, 
   Mail, 
   Lock,
-  AlertTriangle,
-  CheckCircle2
+  CheckCircle2,
+  DollarSign
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
 import { Card, CardContent } from '../../../components/ui/Card';
@@ -21,14 +20,21 @@ import useAdminStore from '../../../store/adminStore';
 const AdminSettings = () => {
   const { settings, updateSettings } = useAdminStore();
   const [activeTab, setActiveTab] = useState('general');
-  const [formData, setFormData] = useState(settings);
+  const [formData, setFormData] = useState(settings || { notifications: {} });
   const [showSuccess, setShowSuccess] = useState(false);
+
+  // Sync formData with settings when they become available
+  React.useEffect(() => {
+    if (settings) {
+      setFormData(settings);
+    }
+  }, [settings]);
 
   const tabs = [
     { id: 'general', label: 'General', icon: Globe },
     { id: 'fees', label: 'Platform Fees', icon: Percent },
     { id: 'notifications', label: 'Notifications', icon: Bell },
-    { id: 'security', label: 'Security', icon: Shield },
+    { id: 'security', label: 'Security', icon: Lock },
   ];
 
   const handleSave = () => {
@@ -109,7 +115,7 @@ const AdminSettings = () => {
                     <div className="space-y-2">
                       <label className="text-xs font-black uppercase tracking-widest text-gray-400">Platform Name</label>
                       <Input 
-                        value={formData.platformName}
+                        value={formData?.platformName || ''}
                         onChange={(e) => setFormData({...formData, platformName: e.target.value})}
                         className="bg-gray-50 border-none rounded-xl"
                       />
@@ -119,7 +125,7 @@ const AdminSettings = () => {
                       <div className="relative">
                         <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                         <Input 
-                          value={formData.supportEmail}
+                          value={formData?.supportEmail || ''}
                           onChange={(e) => setFormData({...formData, supportEmail: e.target.value})}
                           className="pl-12 bg-gray-50 border-none rounded-xl"
                         />
@@ -127,27 +133,6 @@ const AdminSettings = () => {
                     </div>
                   </div>
 
-                  <div className="pt-8 border-t border-gray-50">
-                    <div className="flex items-center justify-between">
-                      <div className="space-y-1">
-                        <h4 className="text-sm font-bold text-primary-900">Maintenance Mode</h4>
-                        <p className="text-xs text-gray-400">Temporarily disable platform access for users and chefs.</p>
-                      </div>
-                      <Toggle 
-                        checked={formData.maintenanceMode}
-                        onChange={(val) => handleToggle('maintenanceMode', val)}
-                      />
-                    </div>
-                  </div>
-
-                  {formData.maintenanceMode && (
-                    <div className="bg-amber-50 border border-amber-100 p-4 rounded-xl flex items-start gap-3">
-                      <AlertTriangle className="text-amber-500 mt-0.5" size={18} />
-                      <p className="text-xs text-amber-700 leading-relaxed font-medium">
-                        Maintenance mode is currently active. Users will see a "Down for Maintenance" page.
-                      </p>
-                    </div>
-                  )}
                 </div>
               )}
 
@@ -160,7 +145,7 @@ const AdminSettings = () => {
                         <Percent className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                         <Input 
                           type="number"
-                          value={formData.serviceFee}
+                          value={formData?.serviceFee || 0}
                           onChange={(e) => setFormData({...formData, serviceFee: e.target.value})}
                           className="pl-12 bg-gray-50 border-none rounded-xl"
                         />
@@ -172,7 +157,7 @@ const AdminSettings = () => {
                         <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                         <Input 
                           type="number"
-                          value={formData.minimumBooking}
+                          value={formData?.minimumBooking || 0}
                           onChange={(e) => setFormData({...formData, minimumBooking: e.target.value})}
                           className="pl-12 bg-gray-50 border-none rounded-xl"
                         />
@@ -190,7 +175,7 @@ const AdminSettings = () => {
                       <p className="text-xs text-gray-400">Receive email alerts for new chef verification requests.</p>
                     </div>
                     <Toggle 
-                      checked={formData.notifications.newChefSignup}
+                      checked={formData?.notifications?.newChefSignup || false}
                       onChange={(val) => handleNotificationToggle('newChefSignup', val)}
                     />
                   </div>
@@ -200,7 +185,7 @@ const AdminSettings = () => {
                       <p className="text-xs text-gray-400">Get notified when a new booking is confirmed on the platform.</p>
                     </div>
                     <Toggle 
-                      checked={formData.notifications.newBooking}
+                      checked={formData?.notifications?.newBooking || false}
                       onChange={(val) => handleNotificationToggle('newBooking', val)}
                     />
                   </div>
@@ -210,7 +195,7 @@ const AdminSettings = () => {
                       <p className="text-xs text-gray-400">Instant alerts for chef payout withdrawal requests.</p>
                     </div>
                     <Toggle 
-                      checked={formData.notifications.payoutRequests}
+                      checked={formData?.notifications?.payoutRequests || false}
                       onChange={(val) => handleNotificationToggle('payoutRequests', val)}
                     />
                   </div>
@@ -225,10 +210,6 @@ const AdminSettings = () => {
                       <Button variant="outline" className="w-full justify-start gap-3 py-6 rounded-2xl border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm">
                         <Lock size={18} className="text-accent" />
                         Change Admin Password
-                      </Button>
-                      <Button variant="outline" className="w-full justify-start gap-3 py-6 rounded-2xl border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm">
-                        <Shield size={18} className="text-accent" />
-                        Configure Two-Factor Authentication (2FA)
                       </Button>
                     </div>
                   </div>

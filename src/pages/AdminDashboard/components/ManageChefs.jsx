@@ -85,7 +85,7 @@ const ManageChefs = () => {
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden lg:block bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="hidden lg:block bg-white rounded-3xl border border-gray-100 shadow-sm">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-gray-50/50">
@@ -165,7 +165,7 @@ const ManageChefs = () => {
       {/* Mobile Card View */}
       <div className="lg:hidden space-y-4">
         {filteredChefs.map((chef) => (
-          <Card key={chef.id} className="border-none shadow-sm overflow-hidden">
+          <Card key={chef.id} className="border-none shadow-sm">
             <CardContent className="p-5">
               <div className="flex justify-between items-start mb-4">
                 <div className="flex items-center gap-3">

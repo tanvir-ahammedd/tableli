@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Search, 
   Filter, 
@@ -19,6 +20,7 @@ import { Dropdown, DropdownItem } from '../../../components/ui/Dropdown';
 import useAdminStore from '../../../store/adminStore';
 
 const AllBookings = () => {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
   const { platformBookings, updateBookingStatus } = useAdminStore();
@@ -152,7 +154,7 @@ const AllBookings = () => {
                       </button>
                     }
                   >
-                    <DropdownItem icon={Eye} onClick={() => {}}>View Details</DropdownItem>
+                    <DropdownItem icon={Eye} onClick={() => navigate(`/admin/bookings/${booking.id}`)}>View Details</DropdownItem>
                     {booking.status === 'Pending' && (
                       <DropdownItem icon={CheckCircle2} variant="success" onClick={() => updateBookingStatus(booking.id, 'Confirmed')}>
                         Confirm Booking
@@ -207,7 +209,10 @@ const AllBookings = () => {
               </div>
 
               <div className="flex gap-2">
-                <button className="flex-1 py-3 bg-gray-50 text-primary-900 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-gray-100 transition-all">
+                <button 
+                  onClick={() => navigate(`/admin/bookings/${booking.id}`)}
+                  className="flex-1 py-3 bg-gray-50 text-primary-900 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-gray-100 transition-all"
+                >
                   View Details
                 </button>
                 <Dropdown 

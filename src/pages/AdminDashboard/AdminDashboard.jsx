@@ -7,16 +7,10 @@ import ChefVerification from './components/ChefVerification';
 import ManageChefs from './components/ManageChefs';
 import ManageUsers from './components/ManageUsers';
 import UserBookingHistory from './components/UserBookingHistory';
-
-
-
-
-const AllBookings = () => (
-  <div className="py-12">
-    <h2 className="text-3xl font-serif mb-6">All Bookings</h2>
-    <p className="text-gray-500">Monitor all platform bookings and statuses.</p>
-  </div>
-);
+import AllBookings from './components/AllBookings';
+import BookingDetails from './components/BookingDetails';
+import ManagePayouts from './components/ManagePayouts';
+import AdminSettings from './components/AdminSettings';
 
 const AdminDashboard = () => {
   // In a real app, we would check for admin role here
@@ -36,8 +30,9 @@ const AdminDashboard = () => {
             <Route path="users" element={<ManageUsers />} />
             <Route path="users/:id/bookings" element={<UserBookingHistory />} />
             <Route path="bookings" element={<AllBookings />} />
-            <Route path="payouts" element={<div className="py-12"><h2 className="text-3xl font-serif mb-6">Payout Management</h2></div>} />
-            <Route path="settings" element={<div className="py-12"><h2 className="text-3xl font-serif mb-6">Admin Settings</h2></div>} />
+            <Route path="bookings/:id" element={<BookingDetails />} />
+            <Route path="payouts" element={<ManagePayouts />} />
+            <Route path="settings" element={<AdminSettings />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Routes>
         </div>

@@ -103,7 +103,45 @@ const useAdminStore = create((set) => ({
     { id: 'BK-7703', userId: 2, userName: 'Sophia L.', chefId: 3, chefName: 'Chef Marco Rossi', date: 'May 25, 2026', amount: '$450', status: 'Pending', people: 3 },
     { id: 'BK-7704', userId: 5, userName: 'David Chen', chefId: 4, chefName: 'Chef Elena Rodriguez', date: 'Jun 01, 2026', amount: '$2,100', status: 'Confirmed', people: 6 },
     { id: 'BK-7705', userId: 3, userName: 'Michael R.', chefId: 1, chefName: 'Chef Julian Vasseur', date: 'May 10, 2026', amount: '$900', status: 'Cancelled', people: 4 },
-  ]
+  ],
+
+  updateBookingStatus: (id, status) => set((state) => ({
+    platformBookings: state.platformBookings.map(booking => 
+      booking.id === id ? { ...booking, status } : booking
+    )
+  })),
+
+  // Platform Settings
+  settings: {
+    platformName: 'Elena Tableli',
+    supportEmail: 'support@elenatableli.com',
+    serviceFee: 15,
+    minimumBooking: 100,
+    maintenanceMode: false,
+    notifications: {
+      newChefSignup: true,
+      newBooking: true,
+      payoutRequests: true,
+    }
+  },
+
+  updateSettings: (newSettings) => set((state) => ({
+    settings: { ...state.settings, ...newSettings }
+  })),
+
+  // Payout Management
+  payoutRequests: [
+    { id: 'PO-1001', chefId: 1, chefName: 'Chef Julian Vasseur', amount: '$2,450', method: 'Bank Transfer', requestedDate: 'May 14, 2026', status: 'Pending' },
+    { id: 'PO-1002', chefId: 2, chefName: 'Chef Hanae Tanaka', amount: '$1,800', method: 'PayPal', requestedDate: 'May 12, 2026', status: 'Paid' },
+    { id: 'PO-1003', chefId: 3, chefName: 'Chef Marco Rossi', amount: '$950', method: 'Bank Transfer', requestedDate: 'May 15, 2026', status: 'Pending' },
+    { id: 'PO-1004', chefId: 4, chefName: 'Chef Elena Rodriguez', amount: '$3,100', method: 'Stripe', requestedDate: 'May 10, 2026', status: 'Paid' },
+  ],
+
+  processPayout: (id, status) => set((state) => ({
+    payoutRequests: state.payoutRequests.map(req => 
+      req.id === id ? { ...req, status } : req
+    )
+  }))
 }));
 
 export default useAdminStore;
