@@ -48,7 +48,7 @@ function App() {
             <Route path="/careers" element={<Careers />} />
             <Route path="/dashboard/*" element={<Dashboard />} />
             <Route path="/chef-dashboard/*" element={<ChefDashboard />} />
-            <Route path="/admin/*" element={<AdminDashboard />} />
+            {/* <Route path="/admin/*" element={<AdminDashboard />} /> */}
           </Routes>
         </main>
         <Footer />

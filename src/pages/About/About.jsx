@@ -13,22 +13,32 @@ export default function About() {
     <div className="w-full flex flex-col items-center">
 
       {/* 1. Hero Section */}
-      <section className="relative w-full min-h-screen flex items-center text-white pt-20">
+      <section className="relative h-[60vh] min-h-[500px] w-full flex items-center">
+        {/* Background Image */}
         <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: 'url("/ab_hero.png")' }}
-        />
-        <div className="absolute inset-0 bg-black/40 z-10" />
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundImage: 'url("/ab_hero.png")',
+            backgroundPosition: 'center center',
+            backgroundSize: 'cover',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          {/* Dark Overlay for readability */}
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
 
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 flex flex-col gap-4">
-          <p className="text-sm tracking-[0.2em] uppercase font-medium">Our Legacy</p>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-medium leading-[1.1]">
-            Elevating the Art of<br className="hidden md:block" />
-            the Private Table.
-          </h1>
-          <p className="text-base md:text-lg text-gray-200 mt-2 max-w-xl leading-relaxed">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
-          </p>
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full mt-20">
+          <div className="max-w-3xl text-white">
+            <p className="text-sm tracking-[0.2em] uppercase font-medium mb-4">Our Legacy</p>
+            <h1 className="text-5xl md:text-7xl font-serif mb-6 leading-tight">
+              Elevating the Art of<br />the Private Table
+            </h1>
+            <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-light">
+              Epicurean was born from a singular vision: to bridge the gap between world-class culinary artistry and the intimacy of the home.
+            </p>
+          </div>
         </div>
       </section>
 
