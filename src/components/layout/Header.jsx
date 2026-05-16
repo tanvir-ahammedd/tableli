@@ -70,8 +70,9 @@ export default function Header() {
       }`}>
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 z-50 relative">
+          <Link to="/" className="flex items-center gap-3 z-50 relative group">
             <img src="/logo.png" alt="Tableli Logo" className="h-10 w-auto" />
+            <span className="font-serif text-2xl md:text-3xl font-semibold tracking-wider text-black">TABLELI</span>
           </Link>
 
           {/* Desktop Nav */}
