@@ -485,11 +485,7 @@ export default function Messages() {
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setIsMenuOpen(false)} />
                   <div className="absolute right-0 top-11 w-52 bg-white border border-gray-100 rounded-2xl shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-                    <button onClick={() => setShowProfileModal(true)} className="w-full text-left px-4 py-2.5 hover:bg-gray-50 flex items-center gap-3 text-xs font-semibold text-gray-700 hover:text-primary-900 transition-all cursor-pointer">
-                      <User size={14} className="text-gray-400" />
-                      View Profile
-                    </button>
-                    <button onClick={toggleMute} className="w-full text-left px-4 py-2.5 hover:bg-gray-50 flex items-center gap-3 text-xs font-semibold text-gray-700 hover:text-primary-900 transition-all cursor-pointer border-t border-gray-50 mt-1 pt-2">
+                    <button onClick={toggleMute} className="w-full text-left px-4 py-2.5 hover:bg-gray-50 flex items-center gap-3 text-xs font-semibold text-gray-700 hover:text-primary-900 transition-all cursor-pointer">
                       {activeChat.isMuted ? (
                         <>
                           <Volume2 size={14} className="text-accent animate-pulse" />
