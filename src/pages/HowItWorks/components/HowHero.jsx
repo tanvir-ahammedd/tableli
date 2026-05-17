@@ -20,7 +20,7 @@ export default function HowHero() {
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full mt-20">
         <div className="max-w-3xl text-white">
-          <h1 className="text-5xl md:text-7xl font-serif mb-6 leading-tight">
+          <h1 className="text-5xl md:text-7xl font-cursive mb-6 leading-tight">
             The Art of the<br />Experience
           </h1>
           <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-light">

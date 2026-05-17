@@ -32,7 +32,7 @@ export default function About() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full mt-20">
           <div className="max-w-3xl text-white">
             <p className="text-sm tracking-[0.2em] uppercase font-medium mb-4">Our Legacy</p>
-            <h1 className="text-5xl md:text-7xl font-serif mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-cursive mb-6 leading-tight">
               Elevating the Art of<br />the Private Table
             </h1>
             <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-light">
