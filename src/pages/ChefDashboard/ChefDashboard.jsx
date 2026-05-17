@@ -7,6 +7,7 @@ import ChefBookings from './components/ChefBookings';
 import ChefMenus from './components/ChefMenus';
 import ChefEarnings from './components/ChefEarnings';
 import ChefProfileSettings from './components/ChefProfileSettings';
+import ChefMessages from './components/ChefMessages';
 
 const ChefDashboard = () => {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
@@ -28,7 +29,7 @@ const ChefDashboard = () => {
             <Route path="bookings" element={<ChefBookings />} />
             <Route path="menus" element={<ChefMenus />} />
             <Route path="earnings" element={<ChefEarnings />} />
-            <Route path="messages" element={<div className="py-20 text-center text-gray-400 text-sm">Communication center with your clients coming soon.</div>} />
+            <Route path="messages" element={<ChefMessages />} />
             <Route path="profile" element={<ChefProfileSettings />} />
             <Route path="*" element={<Navigate to="/chef-dashboard" replace />} />
           </Routes>

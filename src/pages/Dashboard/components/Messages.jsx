@@ -37,7 +37,7 @@ const initialChats = [
     chefImage: "/b_1.png",
     specialty: "Modern French Gastronomy",
     status: "online",
-    unread: 2,
+    unread: 0,
     rating: "4.9",
     lastActivity: Date.now() - 1000 * 60 * 30, // 30 minutes ago
     booking: {
@@ -47,10 +47,7 @@ const initialChats = [
       price: "$1,200",
       status: "Confirmed"
     },
-    messages: [
-      { id: 1, sender: 'chef', text: 'Good morning! Thank you for reserving my services for your anniversary on May 20th.', time: '09:15 AM', date: 'Today' },
-      { id: 2, sender: 'chef', text: 'I am finalizing the ingredients list. Do you or your guests have any specific dietary requirements or food allergies I should prepare for?', time: '09:16 AM', date: 'Today' }
-    ]
+    messages: []
   },
   {
     id: 2,
@@ -68,10 +65,7 @@ const initialChats = [
       price: "$640",
       status: "Pending"
     },
-    messages: [
-      { id: 1, sender: 'user', text: 'Hi Chef Hanae, I wanted to inquire about the Sake pairing options for our dinner.', time: 'Yesterday', date: 'Yesterday' },
-      { id: 2, sender: 'chef', text: 'Hello! I would be delighted to curate a custom sake flight to match each course. I will email you the options shortly.', time: 'Yesterday', date: 'Yesterday' }
-    ]
+    messages: []
   },
   {
     id: 3,
@@ -89,10 +83,7 @@ const initialChats = [
       price: "$1,440",
       status: "Completed"
     },
-    messages: [
-      { id: 1, sender: 'chef', text: 'It was an absolute pleasure cooking for your family! I hope you enjoyed the hand-rolled pappardelle.', time: 'Apr 16, 2026', date: 'Apr 16, 2026' },
-      { id: 2, sender: 'user', text: 'Absolutely stellar, Chef Marco! We will definitely book you again.', time: 'Apr 16, 2026', date: 'Apr 16, 2026' }
-    ]
+    messages: []
   },
   {
     id: 4,
@@ -110,9 +101,7 @@ const initialChats = [
       price: "$4,800",
       status: "Confirmed"
     },
-    messages: [
-      { id: 1, sender: 'chef', text: 'Greetings! I look forward to bringing our modern Spanish tasting menu to your villa this July.', time: 'May 10, 2026', date: 'May 10, 2026' }
-    ]
+    messages: []
   },
   {
     id: 5,
@@ -130,9 +119,7 @@ const initialChats = [
       price: "$900",
       status: "Confirmed"
     },
-    messages: [
-      { id: 1, sender: 'chef', text: 'Hi there! I would be honored to cook for your farmstead celebration this August. Let me know if you would like traditional soda bread!', time: 'May 02, 2026', date: 'May 02, 2026' }
-    ]
+    messages: []
   },
   {
     id: 6,
@@ -150,9 +137,7 @@ const initialChats = [
       price: "$2,250",
       status: "Confirmed"
     },
-    messages: [
-      { id: 1, sender: 'chef', text: 'Hello! I am excited to bring my signature soufflés and chocolate sculptures to your gala.', time: 'Apr 20, 2026', date: 'Apr 20, 2026' }
-    ]
+    messages: []
   },
   {
     id: 7,
@@ -170,10 +155,7 @@ const initialChats = [
       price: "$1,800",
       status: "Pending"
     },
-    messages: [
-      { id: 1, sender: 'user', text: 'Hey Chef Antonio, will the fresh sardines be in season for our event in October?', time: 'Apr 10, 2026', date: 'Apr 10, 2026' },
-      { id: 2, sender: 'chef', text: 'Oi! Octobers are ideal for coastal red snapper and sea bass, which will be the stars of our menu!', time: 'Apr 11, 2026', date: 'Apr 11, 2026' }
-    ]
+    messages: []
   },
   {
     id: 8,
@@ -191,9 +173,7 @@ const initialChats = [
       price: "$1,500",
       status: "Confirmed"
     },
-    messages: [
-      { id: 1, sender: 'chef', text: 'Warm greetings! I look forward to presenting the Szechuan peppercorn duck for your private family banquet.', time: 'Mar 15, 2026', date: 'Mar 15, 2026' }
-    ]
+    messages: []
   }
 ];
 
@@ -348,46 +328,6 @@ export default function Messages() {
     if (!textToSend) {
       setInputText("");
     }
-
-    // 2. Trigger Chef Auto-Reply Simulation
-    setIsTyping(true);
-
-    setTimeout(() => {
-      setIsTyping(false);
-      
-      let replyText = autoReplies.default;
-      const lowerText = text.toLowerCase();
-      
-      if (uploadedFileName) {
-        replyText = `Thank you for sharing the file "${uploadedFileName}"! I've received it and will integrate these details into my preparations for your upcoming dining experience.`;
-      } else if (lowerText.includes('allergy') || lowerText.includes('diet') || lowerText.includes('gluten') || lowerText.includes('vegetarian') || lowerText.includes('vegan')) {
-        replyText = autoReplies.dietary;
-      } else if (lowerText.includes('arrive') || lowerText.includes('time') || lowerText.includes('when')) {
-        replyText = autoReplies.arrival;
-      } else if (lowerText.includes('wine') || lowerText.includes('pairing') || lowerText.includes('drink') || lowerText.includes('alcohol')) {
-        replyText = autoReplies.wine;
-      }
-
-      const chefReply = {
-        id: Date.now() + 1,
-        sender: 'chef',
-        text: replyText,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        date: 'Today'
-      };
-
-      setChats(prevChats => 
-        prevChats.map(chat => 
-          chat.id === activeChatId 
-            ? { 
-                ...chat, 
-                lastActivity: Date.now(),
-                messages: [...chat.messages, chefReply] 
-              }
-            : chat
-        )
-      );
-    }, 2000);
   };
 
   const handleKeyDown = (e) => {
@@ -419,7 +359,7 @@ export default function Messages() {
       </div>
 
       {/* Main Console Box */}
-      <div className="h-[calc(100vh-10rem)] md:h-[calc(100vh-14rem)] min-h-[480px] bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden flex">
+      <div className="h-[500px] md:h-[calc(100vh-14rem)] bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden flex">
         
         {/* Left Column: Chats list (4 cols equivalent) */}
         <div className={cn(
