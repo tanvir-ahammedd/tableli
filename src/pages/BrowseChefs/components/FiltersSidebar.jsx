@@ -58,7 +58,7 @@ export default function FiltersSidebar({ filters, setFilters, isOpen, onClose })
       <div>
         <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Cuisine</h4>
         <div className="flex flex-col gap-3">
-          {['French ', 'Japanese', 'Italian', 'Spanish'].map((cuisine) => (
+          {['French Contemporary', 'Modern Japanese', 'Italian Heritage', 'Moliculor Gastronomy'].map((cuisine) => (
             <label key={cuisine} className="flex items-center gap-3 cursor-pointer group">
               <input 
                 type="checkbox" 
