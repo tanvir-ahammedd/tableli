@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { User, Mail, Lock, Eye, EyeOff, UserPlus, Utensils, ChefHat, CheckCircle2 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthLayout } from './AuthLayout';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -20,8 +20,10 @@ const registerSchema = z.object({
 
 const Register = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const initialRole = searchParams.get('role') === 'chef' ? 'chef' : 'guest';
   const [showPassword, setShowPassword] = useState(false);
-  const [selectedRole, setSelectedRole] = useState('guest');
+  const [selectedRole, setSelectedRole] = useState(initialRole);
   
   const {
     register,
@@ -34,10 +36,23 @@ const Register = () => {
       fullName: '',
       email: '',
       password: '',
-      role: 'guest',
+      role: initialRole,
       agree: false,
     },
   });
+
+  // Dynamic role synchronization based on URL search query parameters
+  useEffect(() => {
+    const roleParam = searchParams.get('role');
+    if (roleParam === 'chef') {
+      setSelectedRole('chef');
+      setValue('role', 'chef');
+    } else {
+      setSelectedRole('guest');
+      setValue('role', 'guest');
+    }
+  }, [searchParams, setValue]);
+
 
   const onSubmit = (data) => {
     console.log('Registration attempt:', data);

@@ -34,7 +34,7 @@ function App() {
             <Route path="/browse-chefs" element={<BrowseChefs />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/about" element={<About />} />
-            <Route path="/blog" element={<Blog />} />
+            {/* <Route path="/blog" element={<Blog />} /> */}
             <Route path="/contact" element={<Contact />} />
             <Route path="/chef-profile" element={<ChefProfile />} />
             <Route path="/login" element={<Login />} />

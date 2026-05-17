@@ -57,17 +57,15 @@ export default function Header() {
     { name: 'Browse Chefs', path: '/browse-chefs' },
     { name: 'How it works', path: '/how-it-works' },
     { name: 'About', path: '/about' },
-    { name: 'Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' },
   ];
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || menuOpen
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || menuOpen
           ? 'bg-white shadow-sm border-b border-gray-100'
           : 'bg-white/90 backdrop-blur-sm border-b border-white/20'
-      }`}>
+        }`}>
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 z-50 relative group">
@@ -83,11 +81,10 @@ export default function Header() {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`text-sm font-medium transition-colors cursor-pointer pb-1 ${
-                    isActive
+                  className={`text-sm font-medium transition-colors cursor-pointer pb-1 ${isActive
                       ? 'text-primary-900 border-b border-primary-900'
                       : 'text-gray-700 hover:text-primary-900'
-                  }`}
+                    }`}
                 >
                   {link.name}
                 </Link>
@@ -99,7 +96,7 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-4">
             {isLoggedIn ? (
               <div className="flex items-center gap-2 bg-gray-50 p-1.5 rounded-full border border-gray-100">
-                <Link 
+                <Link
                   to={
                     (() => {
                       const role = JSON.parse(localStorage.getItem('user') || '{}').role;
@@ -107,13 +104,13 @@ export default function Header() {
                       if (role === 'chef') return "/chef-dashboard";
                       return "/dashboard";
                     })()
-                  } 
+                  }
                   className="flex items-center gap-2 text-sm font-bold text-primary-900 hover:bg-white transition-all px-4 py-2 rounded-full"
                 >
                   <User size={16} className="text-accent" />
                   Dashboard
                 </Link>
-                <button 
+                <button
                   onClick={handleLogout}
                   className="flex items-center justify-center w-10 h-10 rounded-full bg-white text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all border border-transparent hover:border-red-100 group shadow-sm"
                   title="Logout"
@@ -123,12 +120,19 @@ export default function Header() {
               </div>
             ) : (
               <>
-                <Link to="/login" className="text-sm font-medium text-gray-700 hover:text-primary-900 transition-colors">
-                  Login
+                <Link to="/login">
+                  <Button variant="outline" className="rounded-full px-6 h-10 text-sm font-bold border-primary-900 text-primary-900 hover:bg-primary-900 hover:text-white transition-all">
+                    Login
+                  </Button>
                 </Link>
-                <Link to="/register">
-                  <Button variant="primary" size="sm" className="rounded-full px-6">
+                <Link to="/register?role=guest">
+                  <Button variant="primary" className="rounded-full px-6 h-10 text-sm font-bold">
                     Sign up
+                  </Button>
+                </Link>
+                <Link to="/register?role=chef">
+                  <Button variant="primary" className="moving-border-btn rounded-full px-6 h-10 text-sm font-bold">
+                    <span className="relative z-10">Join as a chef</span>
                   </Button>
                 </Link>
               </>
@@ -144,28 +148,24 @@ export default function Header() {
             aria-expanded={menuOpen}
           >
             <span
-              className={`block w-6 h-[2px] bg-gray-800 rounded-full transition-all duration-300 origin-center ${
-                menuOpen ? 'rotate-45 translate-y-[7px]' : ''
-              }`}
+              className={`block w-6 h-[2px] bg-gray-800 rounded-full transition-all duration-300 origin-center ${menuOpen ? 'rotate-45 translate-y-[7px]' : ''
+                }`}
             />
             <span
-              className={`block w-6 h-[2px] bg-gray-800 rounded-full transition-all duration-300 ${
-                menuOpen ? 'opacity-0 scale-x-0' : ''
-              }`}
+              className={`block w-6 h-[2px] bg-gray-800 rounded-full transition-all duration-300 ${menuOpen ? 'opacity-0 scale-x-0' : ''
+                }`}
             />
             <span
-              className={`block w-6 h-[2px] bg-gray-800 rounded-full transition-all duration-300 origin-center ${
-                menuOpen ? '-rotate-45 -translate-y-[7px]' : ''
-              }`}
+              className={`block w-6 h-[2px] bg-gray-800 rounded-full transition-all duration-300 origin-center ${menuOpen ? '-rotate-45 -translate-y-[7px]' : ''
+                }`}
             />
           </button>
         </div>
 
         {/* Mobile Menu Drawer */}
         <div
-          className={`md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-xl transition-all duration-300 ease-in-out overflow-hidden ${
-            menuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
-          }`}
+          className={`md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-xl transition-all duration-300 ease-in-out overflow-hidden ${menuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
+            }`}
         >
           <nav className="flex flex-col px-6 py-6 gap-1">
             {navLinks.map((link) => {
@@ -175,11 +175,10 @@ export default function Header() {
                   key={link.name}
                   to={link.path}
                   onClick={() => setMenuOpen(false)}
-                  className={`text-base font-medium py-3 px-4 rounded-xl transition-all duration-200 ${
-                    isActive
+                  className={`text-base font-medium py-3 px-4 rounded-xl transition-all duration-200 ${isActive
                       ? 'text-primary-900 bg-primary-50'
                       : 'text-gray-700 hover:text-primary-900 hover:bg-gray-50'
-                  }`}
+                    }`}
                 >
                   {link.name}
                 </Link>
@@ -205,7 +204,7 @@ export default function Header() {
                     <User size={18} className="text-accent" />
                     Dashboard Overview
                   </Link>
-                  <button 
+                  <button
                     onClick={handleLogout}
                     className="flex items-center justify-center gap-3 text-sm font-black text-red-600 bg-red-50 hover:bg-red-100 transition-all duration-200 py-4 px-4 rounded-2xl w-full uppercase tracking-widest"
                   >
@@ -215,16 +214,19 @@ export default function Header() {
                 </>
               ) : (
                 <>
-                  <Link
-                    to="/login"
-                    onClick={() => setMenuOpen(false)}
-                    className="block text-center text-sm font-semibold text-gray-800 border border-gray-300 hover:border-primary-900 hover:text-primary-900 transition-all duration-200 py-3 px-4 rounded-full w-full"
-                  >
-                    Login
+                  <Link to="/login" onClick={() => setMenuOpen(false)}>
+                    <Button variant="outline" className="rounded-full px-6 w-full h-12 text-base font-bold border-primary-900 text-primary-900 hover:bg-primary-900 hover:text-white transition-all">
+                      Login
+                    </Button>
                   </Link>
-                  <Link to="/register" onClick={() => setMenuOpen(false)}>
-                    <Button variant="primary" size="sm" className="rounded-full px-6 w-full">
+                  <Link to="/register?role=guest" onClick={() => setMenuOpen(false)}>
+                    <Button variant="primary" className="rounded-full px-6 w-full h-12 text-base font-bold">
                       Sign up
+                    </Button>
+                  </Link>
+                  <Link to="/register?role=chef" onClick={() => setMenuOpen(false)}>
+                    <Button variant="primary" className="moving-border-btn rounded-full px-6 w-full h-12 text-base font-bold">
+                      <span className="relative z-10">Join as a chef</span>
                     </Button>
                   </Link>
                 </>
