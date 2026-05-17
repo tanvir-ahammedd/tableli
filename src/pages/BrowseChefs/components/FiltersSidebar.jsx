@@ -1,8 +1,50 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { X } from 'lucide-react';
 
+const CUISINES = [
+  "Italian",
+  "Mediterranean",
+  "Japanese / Sushi / Omakase",
+  "Asian Fusion",
+  "Thai",
+  "Vietnamese",
+  "Korean",
+  "Chinese",
+  "French",
+  "Mexican",
+  "Peruvian",
+  "Cuban",
+  "Argentine",
+  "American Steakhouse",
+  "BBQ Experience",
+  "Seafood",
+  "Hibachi Experience",
+  "Middle Eastern",
+  "Lebanese",
+  "Turkish",
+  "Greek",
+  "Moroccan",
+  "Indian",
+  "Spanish / Tapas",
+  "Paella Experience",
+  "Vegan",
+  "Vegetarian",
+  "Healthy Meal Prep",
+  "Organic Cuisine",
+  "Gluten-Free",
+  "Paleo",
+  "Keto",
+  "Wellness Cuisine",
+  "Farm-to-Table",
+  "Brunch Experience",
+  "Romantic Dinner",
+  "Family Style Dining",
+  "Tasting Menu Experience",
+  "Wine Pairing Dinner"
+];
+
 export default function FiltersSidebar({ filters, setFilters, isOpen, onClose }) {
-  
+  const [showAllCuisines, setShowAllCuisines] = useState(false);
 
   const toggleCuisine = (cuisine) => {
     if (filters.cuisines.includes(cuisine)) {
@@ -33,6 +75,8 @@ export default function FiltersSidebar({ filters, setFilters, isOpen, onClose })
     }
   };
 
+  const visibleCuisines = showAllCuisines ? CUISINES : CUISINES.slice(0, 5);
+
   const filterContent = (
     <div className="flex flex-col gap-8">
       {/* Location */}
@@ -58,7 +102,7 @@ export default function FiltersSidebar({ filters, setFilters, isOpen, onClose })
       <div>
         <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Cuisine</h4>
         <div className="flex flex-col gap-3">
-          {['French Contemporary', 'Modern Japanese', 'Italian Heritage', 'Moliculor Gastronomy'].map((cuisine) => (
+          {visibleCuisines.map((cuisine) => (
             <label key={cuisine} className="flex items-center gap-3 cursor-pointer group">
               <input 
                 type="checkbox" 
@@ -69,6 +113,15 @@ export default function FiltersSidebar({ filters, setFilters, isOpen, onClose })
               <span className="text-sm text-primary-900">{cuisine}</span>
             </label>
           ))}
+          {CUISINES.length > 5 && (
+            <button
+              type="button"
+              onClick={() => setShowAllCuisines(!showAllCuisines)}
+              className="text-left text-xs font-bold text-accent hover:text-[#B89020] transition-all mt-1 cursor-pointer w-max"
+            >
+              {showAllCuisines ? "Show Less" : "View All"}
+            </button>
+          )}
         </div>
       </div>
 
