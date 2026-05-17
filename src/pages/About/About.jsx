@@ -51,10 +51,10 @@ export default function About() {
             </h2>
             <div className="text-gray-600 flex flex-col gap-6 leading-relaxed">
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                Tableli began in 2026 in a small atelier in MIAMI, where our founders recognized that the most profound dining experiences were often the most personal. They saw a world where elite culinary talent was confined to restaurant kitchens, and connoisseurs were seeking more than just a meal—they were seeking a narrative.
               </p>
               <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                Today, we serve as the digital concierge for the world’s most discerning hosts and most visionary chefs. We aren’t just a marketplace; we are curators of moments that linger in the memory long after the final course is served.
               </p>
             </div>
           </div>

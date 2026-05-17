@@ -70,7 +70,9 @@ export default function Header() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 z-50 relative group">
             <img src="/logo.png" alt="Tableli Logo" className="h-10 w-auto" />
-            <span className="font-serif text-2xl md:text-3xl font-semibold tracking-wider text-black">TABLELI</span>
+            {/* <span className="font-serif text-2xl md:text-3xl font-semibold tracking-wider text-black">TABLELI</span> */}
+            <span className="font-serif italic text-2xl md:text-3xl font-medium tracking-wide text-black">Tableli</span>
+            {/* <span className="font-['Playfair_Display'] italic text-2xl md:text-3xl font-medium tracking-wide text-black">Tableli</span> */}
           </Link>
 
           {/* Desktop Nav */}

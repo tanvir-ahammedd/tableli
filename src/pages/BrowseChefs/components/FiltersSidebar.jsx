@@ -86,7 +86,7 @@ export default function FiltersSidebar({ filters, setFilters, isOpen, onClose })
         <div className="flex justify-between text-xs text-gray-500">
           <span>$100</span>
           <span className="text-primary-900 font-medium">Up to ${filters.maxPrice} per guest</span>
-          <span>$1000</span>
+          <span>$5000</span>
         </div>
       </div>
 

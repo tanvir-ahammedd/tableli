@@ -22,6 +22,7 @@ export default function HeroSection() {
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif mb-4 md:mb-6 leading-tight">
             Exquisite Private Dining, Tailored to You
           </h1>
+          
           <p className="text-base md:text-lg lg:text-xl text-gray-200 mb-8 md:mb-12 max-w-lg">
             Experience the ultimate culinary journey with our curated private chefs.
           </p>
