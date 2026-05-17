@@ -9,6 +9,7 @@ import ManageBooking from './components/ManageBooking';
 import Payments from './components/Payments';
 import SavedChefs from './components/SavedChefs';
 import Profile from './components/Profile';
+import Messages from './components/Messages';
 
 const Dashboard = () => {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
@@ -32,7 +33,7 @@ const Dashboard = () => {
             <Route path="bookings/:id/manage" element={<ManageBooking />} />
             <Route path="payments" element={<Payments />} />
             <Route path="saved" element={<SavedChefs />} />
-            <Route path="messages" element={<div className="py-20 text-center text-gray-400 text-sm">Message center integration coming soon.</div>} />
+            <Route path="messages" element={<Messages />} />
             <Route path="profile" element={<Profile />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
