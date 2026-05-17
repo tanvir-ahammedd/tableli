@@ -7,7 +7,7 @@ import { chefsData } from '../../constants/mockData';
 
 export default function BrowseChefs() {
   const [filters, setFilters] = useState({
-    location: 'New York City, NY',
+    location: '',
     cuisines: [],
     maxPrice: 1000
   });
