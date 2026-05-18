@@ -36,7 +36,7 @@ export default function About() {
               Elevating the Art of<br />the Private Table
             </h1>
             <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-light">
-              Epicurean was born from a singular vision: to bridge the gap between world-class culinary artistry and the intimacy of the home.
+              Tableli was born from a singular vision: to bring world-class culinary experiences into the most intimate and beautiful settings, private homes, villas, yachts, and curated events.
             </p>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function About() {
               </div>
               <h3 className="text-3xl font-serif font-medium">Our Mission</h3>
               <p className="text-gray-600 leading-relaxed text-lg">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                To democratize access to elite culinary talent while preserving the exclusivity and meticulous standards of fine dining.
               </p>
             </div>
 
@@ -90,7 +90,7 @@ export default function About() {
               </div>
               <h3 className="text-3xl font-serif font-medium">Our Vision</h3>
               <p className="text-gray-300 leading-relaxed text-lg">
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+                To become the global standard for bespoke hospitality, redefining the private home as the ultimate dining destination.
               </p>
             </div>
           </div>
@@ -102,7 +102,10 @@ export default function About() {
         <div className="text-center max-w-3xl mb-16 md:mb-24 flex flex-col gap-6">
           <h2 className="text-3xl md:text-5xl font-serif font-medium">Our Philosophy</h2>
           <p className="text-gray-600 leading-relaxed text-lg">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            At Tableli, we believe dining is more than a meal, it is an experience that brings people together. Every event should feel effortless, elevated, and deeply personal.
+          </p>
+          <p className="text-gray-600 leading-relaxed text-lg">
+            We partner with talented chefs who are passionate about creating unforgettable moments through exceptional food, refined presentation, and warm hospitality.
           </p>
         </div>
 
@@ -113,9 +116,9 @@ export default function About() {
               <img src="/ab_2.png" alt="Fresh ingredients" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex flex-col gap-3 px-4">
-              <h4 className="text-xl font-medium">Section One</h4>
+              <h4 className="text-xl font-medium">Curated Culinary Talent</h4>
               <p className="text-gray-600 leading-relaxed">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.
+                We carefully select chefs who deliver not only incredible cuisine, but professionalism, creativity, and luxury-level service for every occasion.
               </p>
             </div>
           </div>
@@ -126,9 +129,9 @@ export default function About() {
               <img src="/ab_3.png" alt="Plated dish" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex flex-col gap-3 px-4">
-              <h4 className="text-xl font-medium">Section Two</h4>
+              <h4 className="text-xl font-medium">Elevated Private Experiences</h4>
               <p className="text-gray-600 leading-relaxed">
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                From intimate dinners to yacht celebrations and villa gatherings, Tableli transforms private spaces into unforgettable dining destinations.
               </p>
             </div>
           </div>
@@ -139,12 +142,13 @@ export default function About() {
               <img src="/ab_4.png" alt="Pouring wine" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex flex-col gap-3 px-4">
-              <h4 className="text-xl font-medium">Section Three</h4>
+              <h4 className="text-xl font-medium">Personalized Hospitality</h4>
               <p className="text-gray-600 leading-relaxed">
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                Every experience is tailored to the host’s vision, from custom menus and dietary preferences to ambiance and event style ensuring every detail feels seamless and exclusive.
               </p>
             </div>
           </div>
+          
         </div>
       </section>
 
@@ -153,10 +157,10 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-8">
             <h2 className="text-3xl md:text-5xl font-serif font-medium max-w-xl leading-tight">
-              Platform Benefits
+              Why Hosts Choose Tableli
             </h2>
             <p className="text-gray-400 max-w-sm text-sm leading-relaxed mb-2 md:mb-4">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Tableli simplifies luxury private dining by connecting clients with trusted chefs and seamless event experiences tailored for intimate gatherings, celebrations, and upscale hospitality.
             </p>
           </div>
 
@@ -164,9 +168,9 @@ export default function About() {
             <div className="border border-white/10 rounded-3xl p-8 lg:p-10 flex flex-col gap-6 bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
               <Lock className="w-8 h-8 text-[#D4AF37]" strokeWidth={1.5} />
               <div className="flex flex-col gap-3">
-                <h4 className="font-medium text-lg">Benefit One</h4>
+                <h4 className="font-medium text-lg">Verified Culinary Talent</h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+                  Work with experienced private chefs carefully selected for professionalism, presentation, and exceptional culinary standards.
                 </p>
               </div>
             </div>
@@ -174,9 +178,9 @@ export default function About() {
             <div className="border border-white/10 rounded-3xl p-8 lg:p-10 flex flex-col gap-6 bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
               <SlidersHorizontal className="w-8 h-8 text-[#D4AF37]" strokeWidth={1.5} />
               <div className="flex flex-col gap-3">
-                <h4 className="font-medium text-lg">Benefit Two</h4>
+                <h4 className="font-medium text-lg">Effortless Booking</h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                  A seamless platform designed to make discovering, booking, and coordinating private chef experiences simple and stress-free.
                 </p>
               </div>
             </div>
@@ -184,9 +188,9 @@ export default function About() {
             <div className="border border-white/10 rounded-3xl p-8 lg:p-10 flex flex-col gap-6 bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
               <ChefHat className="w-8 h-8 text-[#D4AF37]" strokeWidth={1.5} />
               <div className="flex flex-col gap-3">
-                <h4 className="font-medium text-lg">Benefit Three</h4>
+                <h4 className="font-medium text-lg">Tailored Experiences</h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                  From romantic dinners to yacht events and birthdays, every experience is customized to fit the client’s vision and preferences.
                 </p>
               </div>
             </div>
@@ -194,9 +198,9 @@ export default function About() {
             <div className="border border-white/10 rounded-3xl p-8 lg:p-10 flex flex-col gap-6 bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
               <Home className="w-8 h-8 text-[#D4AF37]" strokeWidth={1.5} />
               <div className="flex flex-col gap-3">
-                <h4 className="font-medium text-lg">Benefit Four</h4>
+                <h4 className="font-medium text-lg">Luxury-Level Hospitality</h4>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                  Tableli delivers elevated service, refined presentation, and unforgettable moments designed for premium private events.
                 </p>
               </div>
             </div>
