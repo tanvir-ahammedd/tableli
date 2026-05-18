@@ -38,6 +38,9 @@ export default function About() {
             <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-light">
               Tableli was born from a singular vision: to bring world-class culinary experiences into the most intimate and beautiful settings, private homes, villas, yachts, and curated events.
             </p>
+            {/* <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-light">
+              We connect discerning hosts with exceptional private chefs who transform every gathering into a memorable dining experience. From elegant dinners to luxury celebrations, Tableli blends hospitality, artistry, and personalization to make every table feel unforgettable.
+            </p> */}
           </div>
         </div>
       </section>
@@ -148,7 +151,46 @@ export default function About() {
               </p>
             </div>
           </div>
-          
+
+            {/* Exceptional Ingredients */}
+          <div className="flex flex-col items-center text-center gap-6 group">
+            <div className="w-full aspect-square rounded-[2rem] overflow-hidden relative mb-2">
+              <img src="/ab_5.png" alt="Pouring wine" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div className="flex flex-col gap-3 px-4">
+              <h4 className="text-xl font-medium">Exceptional Ingredients</h4>
+              <p className="text-gray-600 leading-relaxed">
+                We believe unforgettable dining begins with quality. Our chefs use premium ingredients, seasonal selections, and refined techniques to create elevated culinary experiences.
+              </p>
+            </div>
+          </div>
+
+
+            {/* Chef-Curated Menus */}  
+          <div className="flex flex-col items-center text-center gap-6 group">
+            <div className="w-full aspect-square rounded-[2rem] overflow-hidden relative mb-2">
+              <img src="/ab_6.png" alt="Pouring wine" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div className="flex flex-col gap-3 px-4">
+              <h4 className="text-xl font-medium">Chef-Curated Menus</h4>
+              <p className="text-gray-600 leading-relaxed">
+                Every menu is thoughtfully crafted to match the occasion, guest preferences, and atmosphere delivering a personalized fine dining experience in any setting.
+              </p>
+            </div>
+          </div>
+
+            {/* Luxury Hosting Experience */}
+          <div className="flex flex-col items-center text-center gap-6 group">
+            <div className="w-full aspect-square rounded-[2rem] overflow-hidden relative mb-2">
+              <img src="/ab_7.png" alt="Pouring wine" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div className="flex flex-col gap-3 px-4">
+              <h4 className="text-xl font-medium">Luxury Hosting Experience</h4>
+              <p className="text-gray-600 leading-relaxed">
+                From private villas and yachts to intimate celebrations, Tableli creates seamless hospitality moments designed to impress guests and elevate every gathering.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
