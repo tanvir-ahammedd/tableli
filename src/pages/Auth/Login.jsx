@@ -110,7 +110,7 @@ const Login = () => {
           <Checkbox
             label={
               <span>
-                I confirm my commitment to <span className="underline decoration-1 underline-offset-2">TABLELI</span> and ethical conduct within the workplace.
+                I agree to <span className="underline decoration-1 underline-offset-2">Tableli's</span> Terms and Private Policy.
               </span>
             }
             error={errors.remember?.message}

@@ -109,7 +109,7 @@ const Register = () => {
             <Utensils size={32} className={cn(selectedRole === 'guest' ? "text-[#8B4513]" : "text-gray-400")} />
             <div className="text-center">
               <span className={cn("block text-lg font-bold", selectedRole === 'guest' ? "text-primary-900" : "text-gray-400")}>Guest</span>
-              <span className="text-[10px] text-gray-400 font-medium">I am looking for ethical work</span>
+              <span className="text-[10px] text-gray-400 font-medium">Find a private chef for your event</span>
             </div>
           </button>
 
@@ -129,7 +129,7 @@ const Register = () => {
             <ChefHat size={32} className={cn(selectedRole === 'chef' ? "text-[#D4AF37]" : "text-gray-400")} />
             <div className="text-center">
               <span className={cn("block text-lg font-bold", selectedRole === 'chef' ? "text-primary-900" : "text-gray-400")}>Chef</span>
-              <span className="text-[10px] text-gray-400 font-medium">We are hiring ethical talent</span>
+              <span className="text-[10px] text-gray-400 font-medium">Apply as a private chef</span>
             </div>
           </button>
         </div>
