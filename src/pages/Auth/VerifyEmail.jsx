@@ -120,6 +120,9 @@ const VerifyEmail = () => {
       email,
       name,
       role: resolvedRole,
+      // Chefs must complete profile setup separately via "Set Up Profile" in the navbar.
+      // Guests have no setup step, so profileSetup is true immediately.
+      profileSetup: resolvedRole === 'chef' ? false : true,
     }));
 
     setIsSuccess(true);
@@ -128,7 +131,8 @@ const VerifyEmail = () => {
     // Redirect after brief success animation
     await new Promise((res) => setTimeout(res, 1000));
     if (resolvedRole === 'chef') {
-      navigate('/chef-onboarding', { replace: true });
+      // Land on chef dashboard — onboarding is triggered later via "Set Up Profile"
+      navigate('/chef-dashboard', { replace: true });
     } else {
       navigate('/dashboard', { replace: true });
     }

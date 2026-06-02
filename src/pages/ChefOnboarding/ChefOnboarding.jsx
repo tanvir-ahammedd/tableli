@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -66,6 +67,7 @@ const cuisinesList = [
 ];
 
 const ChefOnboarding = () => {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [selectedLanguages, setSelectedLanguages] = useState(['ENGLISH']);
   const [selectedCuisines, setSelectedCuisines] = useState(['FRENCH', 'Vegetarian', 'Organic', 'Interfusion', 'Healthy meal prep']);
@@ -111,7 +113,14 @@ const ChefOnboarding = () => {
       nextStep();
     } else {
       console.log('Onboarding complete:', data);
-      alert('Application submitted for approval!');
+      // Mark profile setup as complete in localStorage
+      const existing = JSON.parse(localStorage.getItem('user') || '{}');
+      localStorage.setItem('user', JSON.stringify({
+        ...existing,
+        profileSetup: true,
+      }));
+      // Navigate to the chef dashboard — navbar will now show "Dashboard"
+      navigate('/chef-dashboard', { replace: true });
     }
   };
 

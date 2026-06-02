@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LogOut, User } from 'lucide-react';
+import { LogOut, User, Settings2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 
 export default function Header() {
@@ -8,15 +8,19 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [loggedInUser, setLoggedInUser] = useState(null);
 
   // Check login state
   useEffect(() => {
     const checkAuth = () => {
       const userStr = localStorage.getItem('user');
       if (userStr) {
+        const parsed = JSON.parse(userStr);
         setIsLoggedIn(true);
+        setLoggedInUser(parsed);
       } else {
         setIsLoggedIn(false);
+        setLoggedInUser(null);
       }
     };
 
@@ -28,15 +32,34 @@ export default function Header() {
   const handleLogout = () => {
     localStorage.removeItem('user');
     setIsLoggedIn(false);
-    window.location.href = '/'; // Redirect to home
+    setLoggedInUser(null);
+    window.location.href = '/';
   };
+
+  // Helper: determine the dashboard URL based on role
+  const getDashboardUrl = (user) => {
+    if (!user) return '/dashboard';
+    if (user.role === 'admin') return '/admin';
+    if (user.role === 'chef') return '/chef-dashboard';
+    return '/dashboard';
+  };
+
+  // Helper: chef needs to set up their profile
+  const needsProfileSetup = loggedInUser?.role === 'chef' && loggedInUser?.profileSetup === false;
 
   // Close menu on route change
   useEffect(() => {
     setMenuOpen(false);
-    // Also re-check auth on route change in case login happened
-    const user = localStorage.getItem('user');
-    setIsLoggedIn(!!user);
+    // Re-check auth on route change
+    const userStr = localStorage.getItem('user');
+    if (userStr) {
+      const parsed = JSON.parse(userStr);
+      setIsLoggedIn(true);
+      setLoggedInUser(parsed);
+    } else {
+      setIsLoggedIn(false);
+      setLoggedInUser(null);
+    }
   }, [location.pathname]);
 
   // Detect scroll for sticky background
@@ -98,20 +121,24 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-4">
             {isLoggedIn ? (
               <div className="flex items-center gap-2 bg-gray-50 p-1.5 rounded-full border border-gray-100">
-                <Link
-                  to={
-                    (() => {
-                      const role = JSON.parse(localStorage.getItem('user') || '{}').role;
-                      if (role === 'admin') return "/admin";
-                      if (role === 'chef') return "/chef-dashboard";
-                      return "/dashboard";
-                    })()
-                  }
-                  className="flex items-center gap-2 text-sm font-bold text-primary-900 hover:bg-white transition-all px-4 py-2 rounded-full"
-                >
-                  <User size={16} className="text-accent" />
-                  Dashboard
-                </Link>
+                {needsProfileSetup ? (
+                  // Chef has registered but not completed onboarding yet
+                  <Link
+                    to="/chef-onboarding"
+                    className="flex items-center gap-2 text-sm font-bold text-white bg-[#B8860B] hover:bg-[#9a7209] transition-all px-4 py-2 rounded-full"
+                  >
+                    <Settings2 size={15} className="text-white/80" />
+                    Set Up Profile
+                  </Link>
+                ) : (
+                  <Link
+                    to={getDashboardUrl(loggedInUser)}
+                    className="flex items-center gap-2 text-sm font-bold text-primary-900 hover:bg-white transition-all px-4 py-2 rounded-full"
+                  >
+                    <User size={16} className="text-accent" />
+                    Dashboard
+                  </Link>
+                )}
                 <button
                   onClick={handleLogout}
                   className="flex items-center justify-center w-10 h-10 rounded-full bg-white text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all border border-transparent hover:border-red-100 group shadow-sm"
@@ -191,21 +218,25 @@ export default function Header() {
             <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-gray-100">
               {isLoggedIn ? (
                 <>
-                  <Link
-                    to={
-                      (() => {
-                        const role = JSON.parse(localStorage.getItem('user') || '{}').role;
-                        if (role === 'admin') return "/admin";
-                        if (role === 'chef') return "/chef-dashboard";
-                        return "/dashboard";
-                      })()
-                    }
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-center gap-3 text-sm font-bold text-primary-900 bg-gray-50 hover:bg-primary-50 transition-all duration-200 py-4 px-4 rounded-2xl w-full"
-                  >
-                    <User size={18} className="text-accent" />
-                    Dashboard Overview
-                  </Link>
+                  {needsProfileSetup ? (
+                    <Link
+                      to="/chef-onboarding"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-center gap-3 text-sm font-bold text-white bg-[#B8860B] hover:bg-[#9a7209] transition-all duration-200 py-4 px-4 rounded-2xl w-full"
+                    >
+                      <Settings2 size={18} />
+                      Set Up Profile
+                    </Link>
+                  ) : (
+                    <Link
+                      to={getDashboardUrl(loggedInUser)}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-center gap-3 text-sm font-bold text-primary-900 bg-gray-50 hover:bg-primary-50 transition-all duration-200 py-4 px-4 rounded-2xl w-full"
+                    >
+                      <User size={18} className="text-accent" />
+                      Dashboard Overview
+                    </Link>
+                  )}
                   <button
                     onClick={handleLogout}
                     className="flex items-center justify-center gap-3 text-sm font-black text-red-600 bg-red-50 hover:bg-red-100 transition-all duration-200 py-4 px-4 rounded-2xl w-full uppercase tracking-widest"
