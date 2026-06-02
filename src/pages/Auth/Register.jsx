@@ -55,21 +55,15 @@ const Register = () => {
 
 
   const onSubmit = (data) => {
-    console.log('Registration attempt:', data);
-    // Mock register success logic
-    // Consolidating 'guest' to 'user' for dashboard consistency, or just using the role as is
-    const role = data.role === 'guest' ? 'user' : 'chef';
-    localStorage.setItem('user', JSON.stringify({ 
-      email: data.email, 
-      name: data.fullName,
-      role: role
-    }));
-    
-    if (role === 'chef') {
-      navigate('/chef-onboarding');
-    } else {
-      navigate('/dashboard');
-    }
+    // Navigate to OTP verification — pass all user details in router state.
+    // The session is only persisted to localStorage after the code is verified.
+    navigate('/verify-email', {
+      state: {
+        email: data.email,
+        name: data.fullName,
+        role: data.role,
+      },
+    });
   };
 
   const handleRoleSelect = (role) => {

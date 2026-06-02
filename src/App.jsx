@@ -21,6 +21,7 @@ import { Terms, Privacy } from './pages/Support/Legal';
 import FAQPage from './pages/Support/FAQPage';
 import Careers from './pages/Support/Careers';
 import Booking from './pages/Booking/Booking';
+import { VerifyEmail } from './pages/Auth/VerifyEmail';
 
 function App() {
   return (
@@ -41,6 +42,7 @@ function App() {
             <Route path="/book/:chefId" element={<Booking />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/verify-email" element={<VerifyEmail />} />
             <Route path="/chef-onboarding" element={<ChefOnboarding />} />
             <Route path="/help" element={<HelpCenter />} />
             <Route path="/support" element={<HelpCenter />} />
