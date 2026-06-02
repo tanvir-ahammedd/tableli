@@ -6,7 +6,7 @@ import AllChefs from './pages/AllChefs/AllChefs';
 import BrowseChefs from './pages/BrowseChefs/BrowseChefs';
 import HowItWorks from './pages/HowItWorks/HowItWorks';
 import About from './pages/About/About';
-import Blog from './pages/Blog/Blog';
+// import Blog from './pages/Blog/Blog';
 import Contact from './pages/Contact/Contact';
 import ChefProfile from './pages/ChefProfile/ChefProfile';
 import { Login } from './pages/Auth/Login';
@@ -14,12 +14,13 @@ import { Register } from './pages/Auth/Register';
 import { ChefOnboarding } from './pages/ChefOnboarding/ChefOnboarding';
 import ChefDashboard from './pages/ChefDashboard/ChefDashboard';
 import Dashboard from './pages/Dashboard/Dashboard';
-import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
+// import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import ScrollToTop from './components/layout/ScrollToTop';
 import HelpCenter from './pages/Support/HelpCenter';
 import { Terms, Privacy } from './pages/Support/Legal';
 import FAQPage from './pages/Support/FAQPage';
 import Careers from './pages/Support/Careers';
+import Booking from './pages/Booking/Booking';
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
             {/* <Route path="/blog" element={<Blog />} /> */}
             <Route path="/contact" element={<Contact />} />
             <Route path="/chef-profile" element={<ChefProfile />} />
+            <Route path="/book/:chefId" element={<Booking />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/chef-onboarding" element={<ChefOnboarding />} />

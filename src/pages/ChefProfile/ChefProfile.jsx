@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 
@@ -82,9 +82,11 @@ export default function ChefProfile() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-10">
-              <Button variant="primary" className="bg-black text-white px-10 py-5 rounded-lg text-xs font-bold tracking-widest uppercase shadow-xl hover:bg-gray-800 transition-all">
-                BOOK CHEF JULIAN
-              </Button>
+              <Link to="/book/1">
+                <Button variant="primary" className="bg-black text-white px-10 py-5 rounded-lg text-xs font-bold tracking-widest uppercase shadow-xl hover:bg-gray-800 transition-all">
+                  BOOK CHEF JULIAN
+                </Button>
+              </Link>
               <Link to="/contact" className="group text-xs font-bold uppercase tracking-widest text-gray-900 flex items-center gap-3 transition-all">
                 <span className="border-b border-transparent group-hover:border-gray-900 pb-1">INQUIRE FOR BESPOKE EVENT</span>
                 <span className="text-lg transition-transform group-hover:translate-x-1">→</span>
@@ -297,9 +299,11 @@ export default function ChefProfile() {
                 </div>
               </div>
 
-              <Button variant="primary" className="w-full bg-black hover:bg-gray-800 text-white rounded-xl py-6 text-xs font-bold tracking-widest uppercase shadow-2xl transition-all duration-300 transform active:scale-95 mb-8">
-                BOOK CHEF JULIAN
-              </Button>
+              <Link to="/book/1">
+                <Button variant="primary" className="w-full bg-black hover:bg-gray-800 text-white rounded-xl py-6 text-xs font-bold tracking-widest uppercase shadow-2xl transition-all duration-300 transform active:scale-95 mb-8">
+                  BOOK CHEF JULIAN
+                </Button>
+              </Link>
 
               <p className="text-[11px] text-gray-400 text-center leading-relaxed font-light px-2 italic">
                 Pricing includes menu consultation, grocery shopping, preparation, service, and kitchen master clean.
